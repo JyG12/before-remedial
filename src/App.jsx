@@ -1,122 +1,142 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+﻿import { useState } from "react";
+import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
+import { mamaShopAdventure } from "./data/mamaShopAdventure.js";
+import { mamaShopDraft } from "./data/SCRAPEDmamaShopDraft.js";
+import { dimensions } from "./data/scoringConfig.js";
+import { personalities } from "./data/personalities.js";
+import QuizPage from "./pages/QuizPage.jsx";
+import RevealPage from "./pages/RevealPage.jsx";
+import { calculateResult } from "./utils/calculateResult.js";
+import "./styles/global.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const adventure = new Map(mamaShopAdventure.map(question => [question.id, question]));
+const remedial = new Map(mamaShopDraft.map(question => [question.id, question]));
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function newSession() {
+  return {
+    answerIds: [],
+    tieBreakers: dimensions.map(() => Math.random() < 0.5 ? 0 : 1),
+  };
 }
 
-export default App
+function loadSession(storageKey) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (
+      Array.isArray(saved?.answerIds) &&
+      Array.isArray(saved.tieBreakers) &&
+      saved.tieBreakers.length === dimensions.length &&
+      saved.tieBreakers.every(value => value === 0 || value === 1)
+    ) return saved;
+  } catch {
+    // The quiz can still run when storage is unavailable.
+  }
+  return newSession();
+}
+
+function followAnswers(answerIds, questionsById) {
+  let currentId = "q1";
+  const answers = [];
+  for (const id of answerIds) {
+    const option = questionsById.get(currentId)?.options.find(answer => answer.id === id);
+    if (!option) break;
+    answers.push(option);
+    currentId = option.nextQuestion;
+  }
+  return { currentId, answers };
+}
+
+function StoryRoutes({ previousEdition = false }) {
+  const questionsById = previousEdition ? remedial : adventure;
+  const base = previousEdition ? "/remedial" : "";
+  const storageKey = previousEdition ? "got-2-dollars-remedial-progress" : "got-2-dollars-adventure-progress";
+  const [session, setSession] = useState(() => loadSession(storageKey));
+  const navigate = useNavigate();
+  const { currentId, answers } = followAnswers(session.answerIds, questionsById);
+  const previousAnswer = answers.at(-1)?.id;
+
+  function save(nextSession) {
+    setSession(nextSession);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(nextSession));
+    } catch {
+      // Keep the current playthrough in memory.
+    }
+  }
+
+  function choose(option) {
+    save({ ...session, answerIds: [...answers.map(answer => answer.id), option.id] });
+    if (option.nextQuestion === "reveal") navigate(`${base}/reveal`);
+    window.scrollTo(0, 0);
+  }
+
+  function goBack() {
+    save({ ...session, answerIds: answers.slice(0, -1).map(answer => answer.id) });
+    navigate(`${base}/quiz`);
+    window.scrollTo(0, 0);
+  }
+
+  function restart() {
+    save(newSession());
+    navigate(`${base}/quiz`);
+    window.scrollTo(0, 0);
+  }
+
+  return (
+    <Routes>
+      <Route index element={
+        <main className="story-panel">
+          <h1>Got $2?</h1>
+          <p>{previousEdition ? "Got time before remedial? Want go Mama Shop?" : "It’s Friday afternoon. Where are you going after school?"}</p>
+          <button type="button" onClick={() => navigate(`${base}/${currentId === "reveal" ? "reveal" : "quiz"}`)}>
+            {answers.length ? "Continue" : "Start"}
+          </button>
+          <p><Link to={previousEdition ? "/" : "/remedial"}>{previousEdition ? "Back to the new adventure" : "Play the previous quiz"}</Link></p>
+        </main>
+      } />
+      <Route path="quiz" element={
+        currentId === "reveal" ? <Navigate to={`${base}/reveal`} replace /> : (
+          <QuizPage
+            key={currentId}
+            question={questionsById.get(currentId)}
+            previousAnswer={previousAnswer}
+            onChoose={choose}
+            onBack={answers.length ? goBack : undefined}
+            onRestart={restart}
+          />
+        )
+      } />
+      <Route path="reveal" element={
+        currentId !== "reveal" ? <Navigate to={`${base}/quiz`} replace /> : (
+          <RevealPage
+            personality={personalities[calculateResult(answers, session.tieBreakers).code]}
+            onRestart={restart}
+            onBack={goBack}
+          />
+        )
+      } />
+      {!previousEdition && <Route path="result/:code" element={<SharedResultRoute onRestart={restart} />} />}
+      <Route path="*" element={<Navigate to={base || "/"} replace />} />
+    </Routes>
+  );
+}
+
+function SharedResultRoute({ onRestart }) {
+  const { code } = useParams();
+  const personality = Object.hasOwn(personalities, code) ? personalities[code] : null;
+
+  return personality ? (
+    <RevealPage key={code} personality={personality} onRestart={onRestart} />
+  ) : <Navigate to="/" replace />;
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/remedial/*" element={<StoryRoutes key="remedial" previousEdition />} />
+        <Route path="/*" element={<StoryRoutes key="adventure" />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

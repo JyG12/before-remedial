@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/quiz", "destination": "/" },
+    { "source": "/reveal", "destination": "/" },
+    { "source": "/result/:code", "destination": "/" },
+    { "source": "/remedial", "destination": "/" },
+    { "source": "/remedial/:path*", "destination": "/" }
+  ]
+}
