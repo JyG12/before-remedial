@@ -56,7 +56,7 @@ export const personalities = {
   "IGHS": {
     "code": "IGHS",
     "name": "Biscuit Piring Wafers",
-    "image": "/characters/biscuit-piring-wafers.png",
+    "image": "/characters/biscuit-piring-wafers-v3.png",
     "summary": "Quietly affectionate, incredibly loyal and remembers the little things that everyone else forgets.",
     "taglines": [
       "Small circle, big heart",
@@ -164,7 +164,7 @@ export const personalities = {
   "EGHP": {
     "code": "EGHP",
     "name": "Ice Pop",
-    "image": "/characters/ice-pop.png",
+    "image": "/characters/ice-pop-pink.png",
     "summary": "Easygoing, friendly and happiest when spending time with good company, no matter the occasion.",
     "taglines": [
       "Here for the vibes",
@@ -272,7 +272,7 @@ export const personalities = {
   "EAHP": {
     "code": "EAHP",
     "name": "Super Ring",
-    "image": "/characters/super-ring.png",
+    "image": "/characters/super-ring-v3.png",
     "summary": "Full of enthusiasm and infectious energy, you somehow turn every ordinary outing into an unexpected adventure.",
     "taglines": [
       "Professional yapper",
@@ -326,7 +326,7 @@ export const personalities = {
   "IGHP": {
     "code": "IGHP",
     "name": "Jelly Cup",
-    "image": "/characters/jelly-cup.png",
+    "image": "/characters/jelly-cup-pink.png",
     "summary": "Gentle, laid-back and secretly sentimental, you find comfort in familiar things and peaceful moments.",
     "taglines": [
       "Social battery on low",
