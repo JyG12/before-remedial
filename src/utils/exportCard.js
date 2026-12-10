@@ -28,7 +28,7 @@ export async function exportCard(layout, part, code) {
   for (const [index, url] of images.entries()) {
     const link = document.createElement("a");
     link.href = url;
-    link.download = `got-2-${code.toLowerCase()}-${parts[index]}.png`;
+    link.download = `before-remedial-${code.toLowerCase()}-${parts[index]}.png`;
     document.body.append(link);
     try {
       link.click();

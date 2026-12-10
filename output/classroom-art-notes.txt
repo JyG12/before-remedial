@@ -1,0 +1,20 @@
+Got $2? classroom illustration reference
+Artwork: public/scenes/friday-classroom-v3.png
+
+Keep the warm, empty after-school classroom: mint walls, honey-coloured
+desks, blue chairs, cocoa-brown outlines and flat pastel colours.
+Show the open navy schoolbag and exercise book near the viewer, with
+HDB blocks and afternoon light outside. The opening clock reads 1:00.
+
+Classroom details to carry into any other views:
+- One black wall speaker on each side of the projection screen.
+- A pull-down white screen in front of the whiteboard, with a roller
+  housing, lower bar and small pull loop.
+- A ceiling-mounted projector on a short bracket, separate from the fans.
+- Louvre panes go all the way down within the main window frame. The
+  lower glass panes cross the view of the HDB buildings. The sill is
+  around desk height, with a solid wall below.
+- A larger teacher's table at the front, beside the whiteboard. Put a
+  small document camera (visualiser) with a bent arm on the table.
+- A narrow recessed groove along the edge of the student desk top to
+  catch eraser dust and hold pencils.

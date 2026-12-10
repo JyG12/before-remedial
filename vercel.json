@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/quiz", "destination": "/" },
+    { "source": "/classroom-preview", "destination": "/" },
     { "source": "/reveal", "destination": "/" },
     { "source": "/result/:code", "destination": "/" },
     { "source": "/remedial", "destination": "/" },

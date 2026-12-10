@@ -34,7 +34,7 @@ export default function ResultCard({ personality }) {
       <header className="result-hero">
         <div className="result-portrait"><img src={image} alt={name} /></div>
         <div className="result-identity">
-          <p className="result-brand">Got $2?</p>
+          <p className="result-brand">Before Remedial</p>
           <p className="result-intro">You are...</p>
           <h1>{name}</h1>
           <p className="result-code">{code}</p>

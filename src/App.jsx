@@ -4,6 +4,7 @@ import { mamaShopAdventure } from "./data/mamaShopAdventure.js";
 import { mamaShopDraft } from "./data/SCRAPEDmamaShopDraft.js";
 import { dimensions } from "./data/scoringConfig.js";
 import { personalities } from "./data/personalities.js";
+import LandingPage from "./pages/LandingPage.jsx";
 import QuizPage from "./pages/QuizPage.jsx";
 import RevealPage from "./pages/RevealPage.jsx";
 import { calculateResult } from "./utils/calculateResult.js";
@@ -85,14 +86,22 @@ function StoryRoutes({ previousEdition = false }) {
   return (
     <Routes>
       <Route index element={
-        <main className="story-panel">
+        previousEdition ? <main className="story-panel">
           <h1>Got $2?</h1>
-          <p>{previousEdition ? "Got time before remedial? Want go Mama Shop?" : "It’s Friday afternoon. Where are you going after school?"}</p>
+          <p>Got time before remedial? Want go Mama Shop?</p>
           <button type="button" onClick={() => navigate(`${base}/${currentId === "reveal" ? "reveal" : "quiz"}`)}>
             {answers.length ? "Continue" : "Start"}
           </button>
-          <p><Link to={previousEdition ? "/" : "/remedial"}>{previousEdition ? "Back to the new adventure" : "Play the previous quiz"}</Link></p>
-        </main>
+          <p><Link to="/">Back to the new adventure</Link></p>
+        </main> : (
+          <LandingPage
+            hasProgress={answers.length > 0}
+            onStart={() => {
+              navigate(currentId === "reveal" ? "/reveal" : "/quiz");
+              window.scrollTo(0, 0);
+            }}
+          />
+        )
       } />
       <Route path="quiz" element={
         currentId === "reveal" ? <Navigate to={`${base}/reveal`} replace /> : (
@@ -134,6 +143,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/classroom-preview" element={<Navigate to="/quiz" replace />} />
         <Route path="/remedial/*" element={<StoryRoutes key="remedial" previousEdition />} />
         <Route path="/*" element={<StoryRoutes key="adventure" />} />
       </Routes>

@@ -26,20 +26,58 @@ body {
   line-height: 1.15;
 }
 
-.story-narration {
-  white-space: pre-line;
+.adventure-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-block: 1.5rem;
+  text-align: center;
 }
 
-.story-image,
-.story-placeholder {
+.adventure-cover h1 {
+  max-width: 24ch;
+  margin: 0.5rem auto 1.25rem;
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+}
+
+.story-panel.adventure-cover button {
+  width: 100%;
+  margin-top: 1.25rem;
+  background: #543b28;
+  color: #fffaf0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.story-panel.adventure-cover button:hover,
+.story-panel.adventure-cover button:focus-visible {
+  background: #6c4930;
+}
+
+.adventure-cover a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: inherit;
+  font-size: 0.875rem;
+}
+
+.story-back {
+  margin-bottom: 1rem;
+}
+
+.story-narration {
+  padding: 0.9rem 1rem;
+  border: 1px solid #c7a47d;
+  border-radius: 0.65rem;
+  background: #fffaf0;
+}
+
+.story-illustration {
   display: block;
   width: 100%;
-  border-radius: 0.75rem;
-  background: #f3d9a5;
-}
-
-.story-placeholder {
-  min-height: 3rem;
+  height: auto;
+  border-radius: 0.65rem;
 }
 
 .story-options {

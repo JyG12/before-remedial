@@ -29,7 +29,7 @@ export default function RevealPage({ personality, onRestart, onBack }) {
     setShowLink(false);
     if (navigator.share) {
       try {
-        await navigator.share({ title: `Got $2? · ${personality.name}`, url: shareUrl });
+        await navigator.share({ title: `Before Remedial · ${personality.name}`, url: shareUrl });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
