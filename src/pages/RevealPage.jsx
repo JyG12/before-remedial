@@ -54,7 +54,7 @@ export default function RevealPage({ personality, onRestart }) {
   return (
     <main className="result-page result-page-phone">
       <div className="result-layout" ref={layout}>
-        <ResultCard personality={personality} appUrl={new URL(import.meta.env.BASE_URL, window.location.origin)} />
+        <ResultCard personality={personality} appUrl={new URL("https://before-remedial.vercel.app/")} />
         <div className="result-actions">
           <button type="button" disabled={saving} onClick={save}>Download Image</button>
           <button type="button" onClick={share}>Share Results</button>
