@@ -1,12 +1,13 @@
 ﻿import { useState } from "react";
-import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { mamaShopAdventure } from "./data/mamaShopAdventure.js";
 import { mamaShopDraft } from "./data/SCRAPEDmamaShopDraft.js";
-import { dimensions } from "./data/scoringConfig.js";
+import { dimensions, storedResultCode } from "./data/scoringConfig.js";
 import { personalities } from "./data/personalities.js";
 import LandingPage from "./pages/LandingPage.jsx";
 import QuizPage from "./pages/QuizPage.jsx";
 import RevealPage from "./pages/RevealPage.jsx";
+import CharactersPage from "./pages/CharactersPage.jsx";
 import { calculateResult } from "./utils/calculateResult.js";
 import "./styles/global.css";
 
@@ -53,6 +54,7 @@ function StoryRoutes({ previousEdition = false }) {
   const storageKey = previousEdition ? "got-2-dollars-remedial-progress" : "got-2-dollars-adventure-progress";
   const [session, setSession] = useState(() => loadSession(storageKey));
   const navigate = useNavigate();
+  const location = useLocation();
   const { currentId, answers } = followAnswers(session.answerIds, questionsById);
   const previousAnswer = answers.at(-1)?.id;
 
@@ -71,15 +73,9 @@ function StoryRoutes({ previousEdition = false }) {
     window.scrollTo(0, 0);
   }
 
-  function goBack() {
-    save({ ...session, answerIds: answers.slice(0, -1).map(answer => answer.id) });
-    navigate(`${base}/quiz`);
-    window.scrollTo(0, 0);
-  }
-
   function restart() {
     save(newSession());
-    navigate(`${base}/quiz`);
+    navigate(`${base}/quiz`, { state: { coverSeen: true } });
     window.scrollTo(0, 0);
   }
 
@@ -97,45 +93,45 @@ function StoryRoutes({ previousEdition = false }) {
           <LandingPage
             hasProgress={answers.length > 0}
             onStart={() => {
-              navigate(currentId === "reveal" ? "/reveal" : "/quiz");
+              navigate(currentId === "reveal" ? "/reveal" : "/quiz", { state: { coverSeen: true } });
               window.scrollTo(0, 0);
             }}
           />
         )
       } />
       <Route path="quiz" element={
+        !previousEdition && !location.state?.coverSeen ? <Navigate to="/" replace /> :
         currentId === "reveal" ? <Navigate to={`${base}/reveal`} replace /> : (
           <QuizPage
             key={currentId}
             question={questionsById.get(currentId)}
             previousAnswer={previousAnswer}
             onChoose={choose}
-            onBack={answers.length ? goBack : undefined}
             onRestart={restart}
           />
         )
       } />
       <Route path="reveal" element={
-        currentId !== "reveal" ? <Navigate to={`${base}/quiz`} replace /> : (
+        currentId !== "reveal" ? <Navigate to={previousEdition ? `${base}/quiz` : "/"} replace /> : (
           <RevealPage
             personality={personalities[calculateResult(answers, session.tieBreakers).code]}
             onRestart={restart}
-            onBack={goBack}
           />
         )
       } />
-      {!previousEdition && <Route path="result/:code" element={<SharedResultRoute onRestart={restart} />} />}
+      {!previousEdition && <Route path="result/:code" element={<SharedResultRoute />} />}
       <Route path="*" element={<Navigate to={base || "/"} replace />} />
     </Routes>
   );
 }
 
-function SharedResultRoute({ onRestart }) {
-  const { code } = useParams();
+function SharedResultRoute() {
+  const { code: routeCode } = useParams();
+  const code = storedResultCode(routeCode);
   const personality = Object.hasOwn(personalities, code) ? personalities[code] : null;
 
   return personality ? (
-    <RevealPage key={code} personality={personality} onRestart={onRestart} />
+    <RevealPage key={code} personality={personality} />
   ) : <Navigate to="/" replace />;
 }
 
@@ -143,7 +139,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/classroom-preview" element={<Navigate to="/quiz" replace />} />
+        <Route path="/classroom-preview" element={<Navigate to="/quiz" state={{ coverSeen: true }} replace />} />
+        <Route path="/characters" element={<CharactersPage />} />
         <Route path="/remedial/*" element={<StoryRoutes key="remedial" previousEdition />} />
         <Route path="/*" element={<StoryRoutes key="adventure" />} />
       </Routes>

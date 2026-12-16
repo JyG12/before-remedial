@@ -1,4 +1,4 @@
-export default function QuizPage({ question, previousAnswer, onChoose, onBack, onRestart }) {
+export default function QuizPage({ question, previousAnswer, onChoose, onRestart }) {
   const story = [
     question.storyVariants?.[previousAnswer],
     question.sceneOverrides?.[previousAnswer] ?? question.story,
@@ -6,7 +6,6 @@ export default function QuizPage({ question, previousAnswer, onChoose, onBack, o
 
   return (
     <main className="story-panel">
-      {onBack && <button type="button" className="story-back" onClick={onBack}>Back</button>}
       {question.illustration && <img className="story-illustration" {...question.illustration} />}
       <p className="story-narration">{story}</p>
       {question.question && <h2>{question.question}</h2>}

@@ -1,13 +1,13 @@
 import { toPng } from "html-to-image";
 
-async function renderPng(layout, part) {
+async function renderPng(layout) {
   const stage = document.createElement("div");
   stage.className = "result-export-stage";
   stage.setAttribute("aria-hidden", "true");
 
-  const source = layout.querySelector(part === "card" ? ".personality-card" : ".personality-receipt");
+  const source = layout.querySelector(".personality-card");
   const copy = source.cloneNode(true);
-  copy.classList.add(`result-export-${part}`);
+  copy.classList.add("result-export-card");
   stage.append(copy);
   document.body.append(stage);
 
@@ -22,18 +22,14 @@ async function renderPng(layout, part) {
   }
 }
 
-export async function exportCard(layout, part, code) {
-  const parts = part === "both" ? ["card", "receipt"] : [part];
-  const images = await Promise.all(parts.map(item => renderPng(layout, item)));
-  for (const [index, url] of images.entries()) {
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `before-remedial-${code.toLowerCase()}-${parts[index]}.png`;
-    document.body.append(link);
-    try {
-      link.click();
-    } finally {
-      link.remove();
-    }
+export async function exportCard(layout, code) {
+  const link = document.createElement("a");
+  link.href = await renderPng(layout);
+  link.download = `before-remedial-${code.toLowerCase()}-card.png`;
+  document.body.append(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
   }
 }

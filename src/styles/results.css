@@ -18,8 +18,51 @@
   }
 }
 
-.personality-card,
-.personality-receipt {
+.result-page-phone {
+  width: min(100%, 28rem);
+}
+
+.result-page-phone .result-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.character-gallery {
+  width: min(100%, 32rem);
+}
+
+.character-gallery h1 {
+  margin: 0 0 0.4rem;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.character-grid a {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.character-grid img {
+  display: block;
+  width: min(100%, 8rem);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.personality-card {
   box-sizing: border-box;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -27,8 +70,10 @@
 
 .personality-card {
   padding: clamp(0.65rem, 2vw, 1.25rem);
+  border: 1px solid var(--character-bar);
   border-radius: 1rem;
   background: var(--character-paper);
+  box-shadow: 0 4px var(--character-accent);
   color: var(--character-ink);
   font: 0.9375rem/1.4 system-ui, sans-serif;
 }
@@ -36,10 +81,7 @@
 .personality-card p,
 .personality-card h1,
 .personality-card h2,
-.personality-card h3,
-.personality-receipt p,
-.personality-receipt h2,
-.personality-receipt h3 {
+.personality-card h3 {
   margin: 0;
 }
 
@@ -51,99 +93,73 @@
 
 .result-hero {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-  gap: 0.65rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 1rem;
 }
 
 .result-portrait {
   display: grid;
-  min-width: 0;
   place-items: center;
-  border-radius: 0.65rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--character-accent);
+  border-radius: 50%;
   background: var(--character-section);
 }
 
 .result-portrait img {
   display: block;
-  width: 94%;
-  max-height: 15rem;
-  object-fit: contain;
+  width: 100%;
   mix-blend-mode: multiply;
 }
 
 .result-identity h1 {
-  margin: 0.2rem 0;
-  font-family: Georgia, serif;
-  font-size: clamp(1.35rem, 5vw, 2.35rem);
-  line-height: 1.02;
-  text-wrap: balance;
+  margin: 0.12rem 0 0.3rem;
+  font: 700 clamp(1.65rem, 5vw, 2.4rem)/1 Georgia, serif;
+  letter-spacing: -0.03em;
 }
 
-.result-brand,
 .result-intro,
 .result-code {
-  font-size: 0.8rem;
-}
-
-.result-brand,
-.result-code {
+  font-size: 0.75rem;
   font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-.result-identity .result-taglines {
-  display: grid;
-  gap: 0.25rem;
-  margin-top: 0.45rem;
-}
-
-.result-taglines li {
-  padding: 0.28rem 0.42rem;
-  border-radius: 0.35rem;
-  background: var(--character-accent);
-  font-size: 0.79rem;
-  text-align: center;
+.result-code strong {
+  letter-spacing: 0.12em;
 }
 
 .personality-card .result-summary {
-  margin: 0.8rem 0;
-  text-align: center;
+  margin-top: 0.4rem;
+  font-size: 0.825rem;
 }
 
-.result-ingredients,
-.result-group {
-  border-radius: 0.65rem;
-  background: var(--character-section);
+.personality-card h2,
+.personality-card h3 {
+  font: 700 1.1rem/1.15 Georgia, serif;
 }
 
 .result-ingredients {
-  padding: 0.65rem 0.75rem;
+  margin-top: 1.1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  background: var(--character-section);
 }
 
-.result-ingredients h2 {
-  margin-bottom: 0.55rem;
-  font-size: 1rem;
-  text-align: center;
-}
-
-.result-ingredient + .result-ingredient {
-  margin-top: 0.38rem;
-}
-
-.result-ingredient-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.8rem;
+.result-ingredient {
+  display: grid;
+  grid-template-columns: 2.65em minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
 }
 
 .result-ingredient-track {
-  width: 100%;
-  height: 0.45rem;
-  margin-top: 0.18rem;
+  height: 0.4rem;
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--character-paper), var(--character-ink) 8%);
+  background: var(--character-accent);
 }
 
 .result-ingredient-track div {
@@ -152,147 +168,106 @@
   background: var(--character-bar);
 }
 
-.result-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-  margin-top: 0.65rem;
-}
-
-.result-group {
-  overflow: hidden;
+.result-friend-role {
+  margin-top: 0.85rem;
   text-align: center;
 }
 
-.result-group h3 {
-  display: grid;
-  min-height: 2.1rem;
-  box-sizing: border-box;
-  place-items: center;
-  padding: 0.35rem;
-  background: var(--character-accent);
-  font-size: 0.82rem;
-  line-height: 1.2;
+.result-friend-role p {
+  margin-top: 0.25rem;
+  font: italic 1rem/1.35 Georgia, serif;
+  text-wrap: balance;
 }
 
-.result-pair:last-of-type h3 {
-  min-height: 2.8rem;
-}
-
-.result-group .result-traits {
-  display: grid;
-  gap: 0.3rem;
-  padding: 0.55rem 0.4rem;
-  font-size: 0.82rem;
-}
-
-.result-group .result-friends {
+.personality-card .result-taglines {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.26rem;
-  padding: 0.45rem 0.3rem 0.55rem;
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-flow: column;
+  gap: 0.3rem;
+  margin-top: 0.7rem;
+}
+
+.result-taglines li {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.5rem;
+  background: var(--character-section);
   font-size: 0.75rem;
+  text-align: center;
+}
+
+.result-detail {
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--character-bar);
+  font-size: 0.8rem;
+}
+
+.result-detail p,
+.result-detail > ul,
+.result-detail .result-traits {
+  margin-top: 0.3rem;
+}
+
+.result-detail .result-traits {
+  padding-left: 0.85rem;
+  list-style: disc;
+}
+
+.result-detail li + li {
+  margin-top: 0.18rem;
+}
+
+.result-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.result-compatibility .result-group {
+  min-width: 0;
+  text-align: center;
+}
+
+.result-compatibility h3 {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+}
+
+.result-friends {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.35rem;
+  font-size: 0.72rem;
   line-height: 1.25;
+}
+
+.result-detail .result-friends li {
+  margin-top: 0;
 }
 
 .result-friends img {
   display: block;
   width: 100%;
-  height: clamp(2.4rem, 10vw, 4.2rem);
-  margin-bottom: 0.3rem;
+  height: 3rem;
+  margin-bottom: 0.25rem;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
 
 .result-footer {
-  margin-top: 0.65rem;
-  font-family: Georgia, serif;
-  font-size: 0.85rem;
-  font-style: italic;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 650;
   text-align: center;
 }
 
-.personality-receipt {
-  padding: 1.5rem clamp(0.85rem, 3vw, 1.4rem);
-  background: #fffaee;
-  color: #3c3227;
-  font: 0.875rem/1.5 ui-monospace, "Courier New", monospace;
-  clip-path: polygon(
-    0 0, 4% 8px, 8% 0, 12% 8px, 16% 0, 20% 8px, 24% 0,
-    28% 8px, 32% 0, 36% 8px, 40% 0, 44% 8px, 48% 0,
-    52% 8px, 56% 0, 60% 8px, 64% 0, 68% 8px, 72% 0,
-    76% 8px, 80% 0, 84% 8px, 88% 0, 92% 8px, 96% 0, 100% 8px,
-    100% 100%, 96% calc(100% - 8px), 92% 100%, 88% calc(100% - 8px), 84% 100%,
-    80% calc(100% - 8px), 76% 100%, 72% calc(100% - 8px), 68% 100%,
-    64% calc(100% - 8px), 60% 100%, 56% calc(100% - 8px), 52% 100%,
-    48% calc(100% - 8px), 44% 100%, 40% calc(100% - 8px), 36% 100%,
-    32% calc(100% - 8px), 28% 100%, 24% calc(100% - 8px), 20% 100%,
-    16% calc(100% - 8px), 12% 100%, 8% calc(100% - 8px), 4% 100%, 0 calc(100% - 8px)
-  );
-}
-
-.receipt-header,
-.receipt-id,
-.receipt-footer {
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.receipt-header p {
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-}
-
-.receipt-header h2,
-.receipt-section h3 {
-  font-size: 0.9rem;
-  text-transform: uppercase;
-}
-
-.receipt-lines,
-.receipt-section {
-  border-top: 1px dashed #b4a48e;
-  margin: 0.85rem 0 0;
-  padding-top: 0.7rem;
-}
-
-.receipt-section p {
-  margin-top: 0.25rem;
-}
-
-.receipt-lines div {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.7rem;
-  text-transform: uppercase;
-}
-
-.receipt-lines div + div {
-  margin-top: 0.25rem;
-}
-
-.receipt-lines dd {
-  margin: 0;
-  text-align: right;
-}
-
-.receipt-barcode {
-  height: 2.5rem;
-  margin: 0.85rem 8% 0.3rem;
-  background: repeating-linear-gradient(90deg,
-    #3c3227 0 2px, transparent 2px 4px, #3c3227 4px 9px,
-    transparent 9px 11px, #3c3227 11px 12px, transparent 12px 16px,
-    #3c3227 16px 19px, transparent 19px 21px, #3c3227 21px 22px, transparent 22px 26px);
-}
-
-.receipt-id {
-  letter-spacing: 0.19em;
-}
-
-.receipt-footer {
-  margin-top: 0.9rem;
-  font-size: 0.75rem;
+.result-footer a {
+  color: inherit;
 }
 
 .result-actions {
@@ -303,7 +278,8 @@
   margin-top: 1rem;
 }
 
-.result-actions button {
+.result-actions button,
+.result-actions a {
   min-height: 44px;
   padding: 0.5rem 0.8rem;
   border: 1px solid #a98c67;
@@ -312,6 +288,13 @@
   color: #543b28;
   font: inherit;
   cursor: pointer;
+}
+
+.result-actions a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .result-actions button:first-child {
@@ -324,7 +307,16 @@
 }
 
 .result-status {
+  margin: 0;
   text-align: center;
+}
+
+.result-status:empty {
+  display: none;
+}
+
+.result-share-options .result-actions {
+  margin: 0 0 0.5rem;
 }
 
 .result-share-link {
@@ -343,15 +335,10 @@
 }
 
 .result-export-card {
-  width: 570px;
+  width: 414px;
 }
 
-.result-export-receipt {
-  width: 380px;
-}
-
-.result-export-stage .personality-card,
-.result-export-stage .personality-receipt {
+.result-export-stage .personality-card {
   padding: 1.25rem;
 }
 

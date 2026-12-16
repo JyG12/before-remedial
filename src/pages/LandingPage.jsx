@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-
 export default function LandingPage({ hasProgress, onStart }) {
   return (
     <main className="story-panel adventure-cover">
@@ -14,7 +12,6 @@ export default function LandingPage({ hasProgress, onStart }) {
       <button type="button" onClick={onStart}>
         {hasProgress ? "Continue" : "Start"}
       </button>
-      <Link to="/remedial">Play the previous quiz</Link>
     </main>
   );
 }

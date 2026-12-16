@@ -3,6 +3,7 @@
     { "source": "/quiz", "destination": "/" },
     { "source": "/classroom-preview", "destination": "/" },
     { "source": "/reveal", "destination": "/" },
+    { "source": "/characters", "destination": "/" },
     { "source": "/result/:code", "destination": "/" },
     { "source": "/remedial", "destination": "/" },
     { "source": "/remedial/:path*", "destination": "/" }

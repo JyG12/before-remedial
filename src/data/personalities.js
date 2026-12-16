@@ -1,9 +1,14 @@
 export const personalities = {
   "EGHS": {
     "code": "EGHS",
+    "world": "snack",
     "name": "Pola Snack",
     "image": "/characters/pola-snack.png",
     "summary": "Dependable, caring and always making sure the people around you are taken care of.",
+    "thingsYoudSay": [
+      "I brought extra, just in case",
+      "Text me when you reach home"
+    ],
     "taglines": [
       "The group chat parent",
       "Always brings extra",
@@ -14,11 +19,11 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Acts of service",
-        "percentage": 50
+        "percentage": 40
       },
       {
         "label": "Genuine concern",
-        "percentage": 30
+        "percentage": 40
       },
       {
         "label": "Unnecessary worrying",
@@ -55,24 +60,29 @@ export const personalities = {
   },
   "IGHS": {
     "code": "IGHS",
+    "world": "snack",
     "name": "Biscuit Piring Wafers",
     "image": "/characters/biscuit-piring-wafers-v3.png",
     "summary": "Quietly affectionate, incredibly loyal and remembers the little things that everyone else forgets.",
+    "thingsYoudSay": [
+      "I saw this and instantly thought of you",
+      "You still remember anot?"
+    ],
     "taglines": [
       "Small circle, big heart",
       "Sentimental about everything",
       "Love in the little things",
       "Remembers your usual order"
     ],
-    "friendGroup": "The one who remembers something you casually mentioned six months ago and surprises you with it.",
+    "friendGroup": "The one who remembers something you casually mentioned 6 months ago and surprises you with it.",
     "ingredients": [
       {
         "label": "Quiet affection",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Sentimental memories",
-        "percentage": 30
+        "percentage": 35
       },
       {
         "label": "Unspoken feelings",
@@ -109,9 +119,14 @@ export const personalities = {
   },
   "EAHS": {
     "code": "EAHS",
+    "world": "snack",
     "name": "Ice Gem Biscuits",
     "image": "/characters/ice-gem-biscuits.png",
     "summary": "A warm and enthusiastic soul who brings people together and turns occasions into meaningful memories.",
+    "thingsYoudSay": [
+      "Eh, I already have plans on Saturday",
+      "Can someone add the rest to the group chat?"
+    ],
     "taglines": [
       "Designated birthday planner",
       "Collects people like Pokémon",
@@ -122,15 +137,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Friendship energy",
-        "percentage": 50
+        "percentage": 40
       },
       {
         "label": "Exciting plans",
-        "percentage": 30
+        "percentage": 35
       },
       {
         "label": "Self-imposed responsibilities",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -163,9 +178,14 @@ export const personalities = {
   },
   "EGHP": {
     "code": "EGHP",
+    "world": "snack",
     "name": "Ice Pop",
     "image": "/characters/ice-pop-pink.png",
     "summary": "Easygoing, friendly and happiest when spending time with good company, no matter the occasion.",
+    "thingsYoudSay": [
+      "Anything, as long as we are hanging out",
+      "Wait, what are yall ordering?"
+    ],
     "taglines": [
       "Here for the vibes",
       "Anything also can",
@@ -176,7 +196,7 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Good vibes",
-        "percentage": 50
+        "percentage": 55
       },
       {
         "label": "Friendship",
@@ -184,7 +204,7 @@ export const personalities = {
       },
       {
         "label": "Indecisiveness",
-        "percentage": 20
+        "percentage": 15
       }
     ],
     "strengths": [
@@ -217,9 +237,14 @@ export const personalities = {
   },
   "IGLP": {
     "code": "IGLP",
+    "world": "snack",
     "name": "Cup Noodles",
     "image": "/characters/cup-noodles.png",
     "summary": "Independent, practical and low-maintenance, you enjoy doing things at your own pace without unnecessary complications.",
+    "thingsYoudSay": [
+      "Just pick the easiest one lah",
+      "Im gonna go first, see yall"
+    ],
     "taglines": [
       "Low effort, high efficiency",
       "Unbothered most of the time",
@@ -230,11 +255,11 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Common sense",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Independence",
-        "percentage": 30
+        "percentage": 35
       },
       {
         "label": "Can't be bothered",
@@ -271,9 +296,14 @@ export const personalities = {
   },
   "EAHP": {
     "code": "EAHP",
+    "world": "snack",
     "name": "Super Ring",
     "image": "/characters/super-ring-v3.png",
     "summary": "Full of enthusiasm and infectious energy, you somehow turn every ordinary outing into an unexpected adventure.",
+    "thingsYoudSay": [
+      "Wait for me, Im coming!",
+      "What if we just try it one time?"
+    ],
     "taglines": [
       "Professional yapper",
       "Walking side quest",
@@ -284,15 +314,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Chaotic energy",
-        "percentage": 50
+        "percentage": 60
       },
       {
         "label": "Fear of missing out",
-        "percentage": 30
+        "percentage": 25
       },
       {
         "label": "Questionable decisions",
-        "percentage": 20
+        "percentage": 15
       }
     ],
     "strengths": [
@@ -306,7 +336,7 @@ export const personalities = {
       "Easily distracted"
     ],
     "hiddenTalent": "Turning a five-minute trip downstairs into a three-hour adventure.",
-    "toxicTrait": "Saying \"ON!\" before knowing the time, location, price or who's going.",
+    "toxicTrait": "Saying \"ONZ\" before knowing the time, location, price or who's going.",
     "bestRecessBuddies": [
       "EGHP",
       "EALP"
@@ -325,9 +355,14 @@ export const personalities = {
   },
   "IGHP": {
     "code": "IGHP",
+    "world": "snack",
     "name": "Jelly Cup",
     "image": "/characters/jelly-cup-pink.png",
     "summary": "Gentle, laid-back and secretly sentimental, you find comfort in familiar things and peaceful moments.",
+    "thingsYoudSay": [
+      "I’m okay with anything",
+      "Eh, actually can we go somewhere else?"
+    ],
     "taglines": [
       "Social battery on low",
       "Emotionally attached to my bed",
@@ -338,7 +373,7 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Cosy vibes",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Soft feelings",
@@ -346,7 +381,7 @@ export const personalities = {
       },
       {
         "label": "Cancelled plans",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -379,9 +414,14 @@ export const personalities = {
   },
   "IAHS": {
     "code": "IAHS",
+    "world": "snack",
     "name": "Eyeglass Chocolate",
     "image": "/characters/eyeglass-chocolate.png",
     "summary": "Thoughtful and imaginative, you quietly put a lot of effort into making the people you care about feel special.",
+    "thingsYoudSay": [
+      "You think they meant it like that?",
+      "I made you something small"
+    ],
     "taglines": [
       "Romanticises the little things",
       "Personalised gift specialist",
@@ -392,15 +432,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Imagination",
-        "percentage": 50
+        "percentage": 35
       },
       {
         "label": "Thoughtful intentions",
-        "percentage": 30
+        "percentage": 40
       },
       {
         "label": "Reading between the lines",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -433,9 +473,14 @@ export const personalities = {
   },
   "EGLS": {
     "code": "EGLS",
+    "world": "toy",
     "name": "Five Stones",
     "image": "/characters/five-stones.png",
     "summary": "Organised, decisive and dependable, you naturally take charge when everyone else is struggling to get things together.",
+    "thingsYoudSay": [
+      "Let's get this over and done with",
+      "Can everyone please reply in the group chat?"
+    ],
     "taglines": [
       "Unofficial project manager",
       "Already made a spreadsheet",
@@ -446,15 +491,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Responsibility",
-        "percentage": 50
+        "percentage": 40
       },
       {
         "label": "Organisation",
-        "percentage": 30
+        "percentage": 45
       },
       {
         "label": "Suppressed frustration",
-        "percentage": 20
+        "percentage": 15
       }
     ],
     "strengths": [
@@ -487,9 +532,14 @@ export const personalities = {
   },
   "IALS": {
     "code": "IALS",
+    "world": "toy",
     "name": "Marbles",
     "image": "/characters/marbles.png",
     "summary": "Curious, analytical and observant, you love understanding how things work and discovering what others might overlook.",
+    "thingsYoudSay": [
+      "Wait, I want to see how it works",
+      "I looked it up and now I have more questions"
+    ],
     "taglines": [
       "Professional rabbit-hole explorer",
       "But why though?",
@@ -500,15 +550,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Curiosity",
-        "percentage": 50
+        "percentage": 40
       },
       {
         "label": "Analytical thinking",
-        "percentage": 30
+        "percentage": 35
       },
       {
         "label": "Unnecessary research",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -541,11 +591,16 @@ export const personalities = {
   },
   "EGLP": {
     "code": "EGLP",
+    "world": "toy",
     "name": "Pick-up Sticks",
     "image": "/characters/pick-up-sticks.png",
     "summary": "Quick-thinking, witty and resourceful, you're surprisingly good at figuring things out even when nothing goes according to plan.",
+    "thingsYoudSay": [
+      "Why are we making this so complicated?",
+      "Sounds like a problem for future me"
+    ],
     "taglines": [
-      "Trust me, I know a shortcut",
+      "Trust me, I know the way",
       "Last-minute problem solver",
       "Powered by common sense",
       "Weaponised sarcasm"
@@ -554,7 +609,7 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Quick thinking",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Improvisation",
@@ -562,7 +617,7 @@ export const personalities = {
       },
       {
         "label": "Sarcastic commentary",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -595,9 +650,14 @@ export const personalities = {
   },
   "IGLS": {
     "code": "IGLS",
+    "world": "toy",
     "name": "Country Eraser",
     "image": "/characters/country-erasers.png",
     "summary": "Practical, meticulous and reliable, you prefer being prepared rather than leaving important things to chance.",
+    "thingsYoudSay": [
+      "I got bring spare one",
+      "We should leave now if we want to get there on time"
+    ],
     "taglines": [
       "Already checked that",
       "Backup plan for the backup plan",
@@ -608,7 +668,7 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Preparation",
-        "percentage": 50
+        "percentage": 55
       },
       {
         "label": "Practicality",
@@ -616,7 +676,7 @@ export const personalities = {
       },
       {
         "label": "Internal judgement",
-        "percentage": 20
+        "percentage": 15
       }
     ],
     "strengths": [
@@ -649,24 +709,29 @@ export const personalities = {
   },
   "EALS": {
     "code": "EALS",
+    "world": "toy",
     "name": "Yo-yo",
     "image": "/characters/yo-yo.png",
     "summary": "Ambitious, confident and determined, you enjoy challenging yourself and getting better at whatever catches your interest.",
-    "taglines": [
-      "One more try means twenty",
-      "Everything is a personal challenge",
-      "Casually goes all out",
-      "Competing against myself"
+    "thingsYoudSay": [
+      "How hard can it be?",
+      "Wait that one doesn't count, let me do again"
     ],
-    "friendGroup": "The one who turns a casual game into an unofficial competition with rules, strategies and a scoreboard.",
+    "taglines": [
+      "Everything is a competition",
+      "Casually goes all out",
+      "Just five more minutes",
+      "Watch me win"
+    ],
+    "friendGroup": "The one who says “just for fun” and somehow ends up keeping score.",
     "ingredients": [
       {
         "label": "Determination",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Ambition",
-        "percentage": 30
+        "percentage": 35
       },
       {
         "label": "Inability to accept defeat",
@@ -703,14 +768,19 @@ export const personalities = {
   },
   "EALP": {
     "code": "EALP",
+    "world": "toy",
     "name": "Bubble Balloon",
     "image": "/characters/bubble-balloon.png",
     "summary": "Inventive, unpredictable and full of ideas, you love questioning the obvious and exploring unconventional possibilities with others.",
+    "thingsYoudSay": [
+      "Hear me out, what if we.....",
+      "Ive already started, but whether I can finish it is another story"
+    ],
     "taglines": [
       "Okay, hear me out...",
       "CEO of loopholes",
       "Brainstorming at 3am",
-      "Questionable ideas, convincing arguments"
+      "Somehow manages to convince everyone into your questionable ideas"
     ],
     "friendGroup": "The one who suggests a ridiculous idea and somehow convinces everyone that it might actually work.",
     "ingredients": [
@@ -720,11 +790,11 @@ export const personalities = {
       },
       {
         "label": "Quick thinking",
-        "percentage": 30
+        "percentage": 25
       },
       {
         "label": "Unfinished plans",
-        "percentage": 20
+        "percentage": 25
       }
     ],
     "strengths": [
@@ -757,9 +827,14 @@ export const personalities = {
   },
   "IALP": {
     "code": "IALP",
+    "world": "toy",
     "name": "Handheld Water Game",
     "image": "/characters/handheld-water-game.png",
     "summary": "An independent and unconventional thinker whose mind is constantly exploring new ideas, random interests and endless possibilities.",
+    "thingsYoudSay": [
+      "Okay, random question....",
+      "I went down a rabbit hole last night"
+    ],
     "taglines": [
       "Thirty tabs, one brain",
       "Hyperfixation of the week",
@@ -770,7 +845,7 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Abstract thoughts",
-        "percentage": 50
+        "percentage": 40
       },
       {
         "label": "Experimentation",
@@ -778,7 +853,7 @@ export const personalities = {
       },
       {
         "label": "Unfinished projects",
-        "percentage": 20
+        "percentage": 30
       }
     ],
     "strengths": [
@@ -811,9 +886,14 @@ export const personalities = {
   },
   "IAHP": {
     "code": "IAHP",
+    "world": "toy",
     "name": "Rainbow Spring",
     "image": "/characters/rainbow-spring.png",
     "summary": "Imaginative, open-minded and a little sentimental, you have your own colourful inner world and find joy in the most unexpected things.",
+    "thingsYoudSay": [
+      "Imagine if we dropped everything and went travelling",
+      "Let's take a picture!"
+    ],
     "taglines": [
       "Mentally somewhere else",
       "Romanticising everyday life",
@@ -824,15 +904,15 @@ export const personalities = {
     "ingredients": [
       {
         "label": "Daydreams",
-        "percentage": 50
+        "percentage": 45
       },
       {
         "label": "Oddly specific interests",
-        "percentage": 30
+        "percentage": 20
       },
       {
         "label": "Emotional attachment",
-        "percentage": 20
+        "percentage": 35
       }
     ],
     "strengths": [
@@ -845,7 +925,7 @@ export const personalities = {
       "Struggles with routines",
       "Sometimes idealises reality"
     ],
-    "hiddenTalent": "Creating an entire imaginary music video while looking out of the bus window.",
+    "hiddenTalent": "Turning ordinary moments into something worth remembering.",
     "toxicTrait": "Spending more time imagining your ideal life than actually working towards it.",
     "bestRecessBuddies": [
       "IAHS",

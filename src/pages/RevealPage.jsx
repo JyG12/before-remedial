@@ -1,26 +1,30 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router";
 import ResultCard from "../components/ResultCard.jsx";
-import PersonalityReceipt from "../components/PersonalityReceipt.jsx";
 import { exportCard } from "../utils/exportCard.js";
+import { displayResultCode } from "../data/scoringConfig.js";
 import "../styles/results.css";
 
-export default function RevealPage({ personality, onRestart, onBack }) {
+export default function RevealPage({ personality, onRestart }) {
   const layout = useRef(null);
-  const [saving, setSaving] = useState("");
+  const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState("");
   const [showLink, setShowLink] = useState(false);
-  const shareUrl = new URL(`/result/${personality.code}`, window.location.origin).href;
+  const displayCode = displayResultCode(personality.code);
+  const shareUrl = new URL(`/result/${displayCode}`, window.location.origin).href;
+  const shareTitle = `Before Remedial · ${personality.name}`;
+  const telegramUrl = `https://t.me/share/url?${new URLSearchParams({ url: shareUrl, text: shareTitle })}`;
 
-  async function save(part) {
-    setSaving(part);
+  async function save() {
+    setSaving(true);
     setStatus("");
     try {
-      await exportCard(layout.current, part, personality.code);
-      setStatus(part === "both" ? "Requested two PNG downloads." : "PNG download started.");
+      await exportCard(layout.current, displayCode);
+      setStatus("PNG download started.");
     } catch {
       setStatus("Couldn’t save the PNG. Please try again.");
     } finally {
-      setSaving("");
+      setSaving(false);
     }
   }
 
@@ -29,37 +33,51 @@ export default function RevealPage({ personality, onRestart, onBack }) {
     setShowLink(false);
     if (navigator.share) {
       try {
-        await navigator.share({ title: `Before Remedial · ${personality.name}`, url: shareUrl });
+        await navigator.share({ title: shareTitle, url: shareUrl });
         return;
       } catch (error) {
         if (error.name === "AbortError") return;
       }
     }
+    setShowLink(true);
+  }
+
+  async function copyLink() {
     try {
       await navigator.clipboard.writeText(shareUrl);
       setStatus("Result link copied.");
     } catch {
-      setShowLink(true);
       setStatus("Copy the result link below.");
     }
   }
 
   return (
-    <main className="result-page">
+    <main className="result-page result-page-phone">
       <div className="result-layout" ref={layout}>
-        <ResultCard personality={personality} />
-        <PersonalityReceipt personality={personality} />
+        <ResultCard personality={personality} appUrl={new URL(import.meta.env.BASE_URL, window.location.origin)} />
+        <div className="result-actions">
+          <button type="button" disabled={saving} onClick={save}>Download Image</button>
+          <button type="button" onClick={share}>Share Results</button>
+          {onRestart ? (
+            <button type="button" onClick={onRestart}>Play Again</button>
+          ) : (
+            <Link to="/" onClick={() => window.scrollTo(0, 0)}>Take the Quiz</Link>
+          )}
+        </div>
+        {showLink && (
+          <div className="result-share-options">
+            <div className="result-actions">
+              <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Share on Telegram</a>
+              <button type="button" onClick={copyLink}>Copy Link</button>
+            </div>
+            <input className="result-share-link" aria-label="Result link" readOnly value={shareUrl} onFocus={event => event.currentTarget.select()} />
+          </div>
+        )}
+        <p className="result-status" role="status">{saving ? "Preparing your PNG…" : status}</p>
+        <div className="result-actions">
+          <Link to="/characters">All Characters</Link>
+        </div>
       </div>
-      <div className="result-actions">
-        <button type="button" disabled={Boolean(saving)} onClick={() => save("card")}>Save Card</button>
-        <button type="button" disabled={Boolean(saving)} onClick={() => save("receipt")}>Save Receipt</button>
-        <button type="button" disabled={Boolean(saving)} onClick={() => save("both")}>Save Both</button>
-        <button type="button" onClick={share}>Share Result</button>
-        <button type="button" onClick={onRestart}>Play Again</button>
-        {onBack && <button type="button" onClick={onBack}>Back</button>}
-      </div>
-      <p className="result-status" role="status">{saving ? "Preparing your PNG…" : status}</p>
-      {showLink && <input className="result-share-link" aria-label="Result link" readOnly value={shareUrl} onFocus={event => event.currentTarget.select()} />}
     </main>
   );
 }
