@@ -67,7 +67,39 @@ body {
   border: 1px solid #c7a47d;
   border-radius: 0.65rem;
   background: #fffaf0;
+  font-size: 1.15rem;
 }
+
+.story-question {
+  font-size: 1rem;
+}
+
+.story-character {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding-inline: 0.28em;
+  border-radius: 0.28em;
+  background: var(--story-character-paper);
+  color: var(--story-character-ink);
+  font-weight: 700;
+  line-height: 1.35;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.story-character img {
+  width: 0.95em;
+  height: 0.95em;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.story-character-country-eraser { --story-character-paper: #f9e3d9; --story-character-ink: #842c22; }
+.story-character-rainbow-spring { --story-character-paper: #dbefeb; --story-character-ink: #175a50; }
+.story-character-marble { --story-character-paper: #e1ebfa; --story-character-ink: #234f87; }
+.story-character-jelly-cup { --story-character-paper: #f8e2ed; --story-character-ink: #872452; }
+.story-character-ice-gem-biscuit { --story-character-paper: #f8e8b9; --story-character-ink: #684607; }
 
 .story-illustration {
   display: block;

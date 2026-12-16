@@ -12,6 +12,7 @@ export default function LandingPage({ hasProgress, onStart }) {
       <button type="button" onClick={onStart}>
         {hasProgress ? "Continue" : "Start"}
       </button>
+      <p>Your choices and character result are saved without your name when you finish.</p>
     </main>
   );
 }

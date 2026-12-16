@@ -1,5 +1,17 @@
 import { dimensions } from "../data/scoringConfig.js";
 
+export function followAnswers(answerIds, questionsById) {
+  let currentId = "q1";
+  const answers = [];
+  for (const id of answerIds) {
+    const option = questionsById.get(currentId)?.options.find(answer => answer.id === id);
+    if (!option) break;
+    answers.push(option);
+    currentId = option.nextQuestion;
+  }
+  return { currentId, answers };
+}
+
 export function calculateResult(answers, tieBreakers) {
   const scores = {};
   const secondaryScores = {};

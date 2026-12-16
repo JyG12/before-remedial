@@ -1,0 +1,352 @@
+<!doctype html><meta charset="utf-8"><title>Before Remedial result cards</title><style>.result-page {
+  box-sizing: border-box;
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: clamp(0.65rem, 3vw, 2rem) clamp(0.55rem, 2vw, 1rem) 2rem;
+}
+
+.result-layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .result-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.result-page-phone {
+  width: min(100%, 28rem);
+}
+
+.result-page-phone .result-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.character-gallery {
+  width: min(100%, 32rem);
+}
+
+.character-gallery h1 {
+  margin: 0 0 0.4rem;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.character-grid a {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.character-grid img {
+  display: block;
+  width: min(100%, 8rem);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.personality-card {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.personality-card {
+  padding: clamp(0.65rem, 2vw, 1.25rem);
+  border: 1px solid var(--character-bar);
+  border-radius: 1rem;
+  background: var(--character-paper);
+  box-shadow: 0 4px var(--character-accent);
+  color: var(--character-ink);
+  font: 0.9375rem/1.4 system-ui, sans-serif;
+}
+
+.personality-card p,
+.personality-card h1,
+.personality-card h2,
+.personality-card h3 {
+  margin: 0;
+}
+
+.personality-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.result-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--character-accent);
+  border-radius: 50%;
+  background: var(--character-section);
+}
+
+.result-portrait img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.result-identity h1 {
+  margin: 0.12rem 0 0.3rem;
+  font: 700 clamp(1.65rem, 5vw, 2.4rem)/1 Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+.result-intro,
+.result-code {
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.result-code strong {
+  letter-spacing: 0.12em;
+}
+
+.personality-card .result-summary {
+  margin-top: 0.4rem;
+  font-size: 0.825rem;
+}
+
+.personality-card h2,
+.personality-card h3 {
+  font: 700 1.1rem/1.15 Georgia, serif;
+}
+
+.result-ingredients {
+  margin-top: 1.1rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.85rem;
+  background: var(--character-section);
+}
+
+.result-ingredient {
+  display: grid;
+  grid-template-columns: 2.65em minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+}
+
+.result-ingredient-track {
+  height: 0.4rem;
+  border-radius: 1rem;
+  background: var(--character-accent);
+}
+
+.result-ingredient-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--character-bar);
+}
+
+.result-friend-role {
+  margin-top: 0.85rem;
+  text-align: center;
+}
+
+.result-friend-role p {
+  margin-top: 0.25rem;
+  font: italic 1rem/1.35 Georgia, serif;
+  text-wrap: balance;
+}
+
+.personality-card .result-taglines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-flow: column;
+  gap: 0.3rem;
+  margin-top: 0.7rem;
+}
+
+.result-taglines li {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.5rem;
+  background: var(--character-section);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.result-detail {
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--character-bar);
+  font-size: 0.8rem;
+}
+
+.result-detail p,
+.result-detail > ul,
+.result-detail .result-traits {
+  margin-top: 0.3rem;
+}
+
+.result-detail .result-traits {
+  padding-left: 0.85rem;
+  list-style: disc;
+}
+
+.result-detail li + li {
+  margin-top: 0.18rem;
+}
+
+.result-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.result-compatibility .result-group {
+  min-width: 0;
+  text-align: center;
+}
+
+.result-compatibility h3 {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+}
+
+.result-friends {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.result-detail .result-friends li {
+  margin-top: 0;
+}
+
+.result-friends img {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  margin-bottom: 0.25rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.result-footer {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.result-footer a {
+  color: inherit;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.result-actions button,
+.result-actions a {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #a98c67;
+  border-radius: 0.55rem;
+  background: #fff4df;
+  color: #543b28;
+  font: inherit;
+  cursor: pointer;
+}
+
+.result-actions a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.result-actions button:first-child {
+  background: #f1ddb4;
+}
+
+.result-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.result-status {
+  margin: 0;
+  text-align: center;
+}
+
+.result-status:empty {
+  display: none;
+}
+
+.result-share-options .result-actions {
+  margin: 0 0 0.5rem;
+}
+
+.result-share-link {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+
+.result-export-stage {
+  position: fixed;
+  top: 0;
+  left: -2000px;
+  pointer-events: none;
+}
+
+.result-export-card {
+  width: 414px;
+}
+
+.result-export-stage .personality-card {
+  padding: 1.25rem;
+}
+
+.result-export-stage .result-identity h1 {
+  font-size: 2.35rem;
+}
+
+.result-export-stage .result-friends img {
+  height: 4.2rem;
+}
+body{margin:0;background:#e7ded8}.preview{display:grid;grid-template-columns:repeat(4,440px)}.card-cell{height:1200px;padding:10px 13px;box-sizing:border-box}.card-cell article{width:414px;padding:23px 25px 18px}</style><main class="preview"><div class="card-cell"><link rel="preload" as="image" href="../public/characters/pola-snack.png"/><link rel="preload" as="image" href="../public/characters/biscuit-piring-wafers-v3.png"/><link rel="preload" as="image" href="../public/characters/ice-gem-biscuits.png"/><link rel="preload" as="image" href="../public/characters/cup-noodles.png"/><link rel="preload" as="image" href="../public/characters/bubble-balloon.png"/><article class="personality-card" style="--character-paper:#fff9ed;--character-accent:#c5d6ad;--character-section:#e2ead5;--character-ink:#303d24;--character-bar:#6f8751" aria-label="Pola Snack personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/pola-snack.png" alt="Pola Snack"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Pola Snack!</h1><p class="result-code"><strong>EGHS</strong> · Social, Grounded, Heart-led, Structured</p><p class="result-summary">Dependable, caring and always making sure the people around you are taken care of.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>40%</strong><span>Acts of service</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>40%</strong><span>Genuine concern</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>20%</strong><span>Unnecessary worrying</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:20%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who checks if everyone has eaten and makes sure everyone gets home safely.</p></section><ul class="result-taglines"><li>The group chat parent</li><li>Always brings extra</li><li>Acts of service</li><li>Everyone&#x27;s emergency contact</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“I brought extra, just in case”</li><li>“Text me when you reach home”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Reliable and dependable</li><li>Anticipates others&#x27; needs</li><li>Makes everyone feel included</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Struggles to say no</li><li>Neglects own needs</li><li>Worries too much about others</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Somehow has everything anyone could possibly need in their bag.</p></section><section><h3>Your toxic trait</h3><p>Saying &quot;I&#x27;m okay&quot; while taking care of everyone except yourself.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/biscuit-piring-wafers-v3.png" alt=""/><span>Biscuit Piring Wafers</span></li><li><img src="../public/characters/ice-gem-biscuits.png" alt=""/><span>Ice Gem Biscuits</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/cup-noodles.png" alt=""/><span>Cup Noodles</span></li><li><img src="../public/characters/bubble-balloon.png" alt=""/><span>Bubble Balloon</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/biscuit-piring-wafers-v3.png"/><link rel="preload" as="image" href="../public/characters/pola-snack.png"/><link rel="preload" as="image" href="../public/characters/jelly-cup-pink.png"/><link rel="preload" as="image" href="../public/characters/pick-up-sticks.png"/><link rel="preload" as="image" href="../public/characters/yo-yo.png"/><article class="personality-card" style="--character-paper:#fff9ef;--character-accent:#edc7ae;--character-section:#f6e5d1;--character-ink:#513a2d;--character-bar:#b4775c" aria-label="Biscuit Piring Wafers personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/biscuit-piring-wafers-v3.png" alt="Biscuit Piring Wafers"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Biscuit Piring Wafers!</h1><p class="result-code"><strong>RGHS</strong> · Reserved, Grounded, Heart-led, Structured</p><p class="result-summary">Quietly affectionate, incredibly loyal and remembers the little things that everyone else forgets.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Quiet affection</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Sentimental memories</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>20%</strong><span>Unspoken feelings</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:20%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who remembers something you casually mentioned 6 months ago and surprises you with it.</p></section><ul class="result-taglines"><li>Small circle, big heart</li><li>Sentimental about everything</li><li>Love in the little things</li><li>Remembers your usual order</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“I saw this and instantly thought of you”</li><li>“You still remember anot?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Loyal and trustworthy</li><li>Attentive to little details</li><li>Offers consistent support</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Bottles up emotions</li><li>Struggles with change</li><li>Holds onto the past</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Remembering people&#x27;s birthdays, favourite food and oddly specific preferences.</p></section><section><h3>Your toxic trait</h3><p>Expecting people to notice you&#x27;re upset without actually telling them.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/pola-snack.png" alt=""/><span>Pola Snack</span></li><li><img src="../public/characters/jelly-cup-pink.png" alt=""/><span>Jelly Cup</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/pick-up-sticks.png" alt=""/><span>Pick-up Sticks</span></li><li><img src="../public/characters/yo-yo.png" alt=""/><span>Yo-yo</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/ice-gem-biscuits.png"/><link rel="preload" as="image" href="../public/characters/pola-snack.png"/><link rel="preload" as="image" href="../public/characters/eyeglass-chocolate.png"/><link rel="preload" as="image" href="../public/characters/cup-noodles.png"/><link rel="preload" as="image" href="../public/characters/handheld-water-game.png"/><article class="personality-card" style="--character-paper:#fff9ed;--character-accent:#efbed1;--character-section:#f8e0e8;--character-ink:#533344;--character-bar:#b96c91" aria-label="Ice Gem Biscuits personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/ice-gem-biscuits.png" alt="Ice Gem Biscuits"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Ice Gem Biscuits!</h1><p class="result-code"><strong>EAHS</strong> · Social, Adventurous, Heart-led, Structured</p><p class="result-summary">A warm and enthusiastic soul who brings people together and turns occasions into meaningful memories.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>40%</strong><span>Friendship energy</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Exciting plans</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Self-imposed responsibilities</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who creates the group chat, plans the outing and insists on taking a group photo before everyone leaves.</p></section><ul class="result-taglines"><li>Designated birthday planner</li><li>Collects people like Pokémon</li><li>Nobody gets left behind</li><li>Makes every occasion special</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Eh, I already have plans on Saturday”</li><li>“Can someone add the rest to the group chat?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Brings people together</li><li>Encourages others to try new things</li><li>Creates meaningful experiences</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Takes on too much</li><li>Overthinks everyone&#x27;s enjoyment</li><li>Gets disappointed when plans fall through</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Getting six people with completely different schedules to agree on a date.</p></section><section><h3>Your toxic trait</h3><p>Taking it personally when someone cancels an outing you&#x27;ve spent two weeks planning.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/pola-snack.png" alt=""/><span>Pola Snack</span></li><li><img src="../public/characters/eyeglass-chocolate.png" alt=""/><span>Eyeglass Chocolate</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/cup-noodles.png" alt=""/><span>Cup Noodles</span></li><li><img src="../public/characters/handheld-water-game.png" alt=""/><span>Handheld Water Game</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/ice-pop-pink.png"/><link rel="preload" as="image" href="../public/characters/super-ring-v3.png"/><link rel="preload" as="image" href="../public/characters/jelly-cup-pink.png"/><link rel="preload" as="image" href="../public/characters/country-erasers.png"/><link rel="preload" as="image" href="../public/characters/marbles.png"/><article class="personality-card" style="--character-paper:#f9fdff;--character-accent:#b1dce8;--character-section:#dceff5;--character-ink:#243e4c;--character-bar:#5093aa" aria-label="Ice Pop personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/ice-pop-pink.png" alt="Ice Pop"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Ice Pop!</h1><p class="result-code"><strong>EGHP</strong> · Social, Grounded, Heart-led, Spontaneous</p><p class="result-summary">Easygoing, friendly and happiest when spending time with good company, no matter the occasion.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>55%</strong><span>Good vibes</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:55%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Friendship</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div><div class="result-ingredient"><strong>15%</strong><span>Indecisiveness</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:15%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who&#x27;s still sitting at the cafe chatting two hours after everyone has finished eating.</p></section><ul class="result-taglines"><li>Here for the vibes</li><li>Anything also can</li><li>Good company, good mood</li><li>Never in a rush to leave</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Anything, as long as we are hanging out”</li><li>“Wait, what are yall ordering?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Easy to get along with</li><li>Makes people feel comfortable</li><li>Appreciates simple pleasures</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Indecisive</li><li>Avoids difficult conversations</li><li>Easily influenced by others</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Being able to have a conversation with almost anyone without making it awkward.</p></section><section><h3>Your toxic trait</h3><p>Saying &quot;anything&quot; when choosing where to eat, then rejecting everyone&#x27;s suggestions.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/super-ring-v3.png" alt=""/><span>Super Ring</span></li><li><img src="../public/characters/jelly-cup-pink.png" alt=""/><span>Jelly Cup</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/country-erasers.png" alt=""/><span>Country Eraser</span></li><li><img src="../public/characters/marbles.png" alt=""/><span>Marbles</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/cup-noodles.png"/><link rel="preload" as="image" href="../public/characters/pick-up-sticks.png"/><link rel="preload" as="image" href="../public/characters/handheld-water-game.png"/><link rel="preload" as="image" href="../public/characters/pola-snack.png"/><link rel="preload" as="image" href="../public/characters/ice-gem-biscuits.png"/><article class="personality-card" style="--character-paper:#fff8e9;--character-accent:#e9c18a;--character-section:#f3e2bd;--character-ink:#503620;--character-bar:#b4834e" aria-label="Cup Noodles personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/cup-noodles.png" alt="Cup Noodles"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Cup Noodles!</h1><p class="result-code"><strong>RGLP</strong> · Reserved, Grounded, Logical, Spontaneous</p><p class="result-summary">Independent, practical and low-maintenance, you enjoy doing things at your own pace without unnecessary complications.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Common sense</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Independence</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>20%</strong><span>Can&#x27;t be bothered</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:20%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who barely participates in the discussion but eventually suggests the most practical solution.</p></section><ul class="result-taglines"><li>Low effort, high efficiency</li><li>Unbothered most of the time</li><li>Minding my own business</li><li>Why make life so difficult?</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Just pick the easiest one lah”</li><li>“Im gonna go first, see yall”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Practical problem solver</li><li>Self-sufficient</li><li>Calm under pressure</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Can appear indifferent</li><li>Rarely asks for help</li><li>Sometimes does the bare minimum</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Finding the easiest possible way to get something done.</p></section><section><h3>Your toxic trait</h3><p>Reading every message in the group chat but not replying because someone else will eventually settle it.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/pick-up-sticks.png" alt=""/><span>Pick-up Sticks</span></li><li><img src="../public/characters/handheld-water-game.png" alt=""/><span>Handheld Water Game</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/pola-snack.png" alt=""/><span>Pola Snack</span></li><li><img src="../public/characters/ice-gem-biscuits.png" alt=""/><span>Ice Gem Biscuits</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/super-ring-v3.png"/><link rel="preload" as="image" href="../public/characters/ice-pop-pink.png"/><link rel="preload" as="image" href="../public/characters/bubble-balloon.png"/><link rel="preload" as="image" href="../public/characters/country-erasers.png"/><link rel="preload" as="image" href="../public/characters/five-stones.png"/><article class="personality-card" style="--character-paper:#fff9e8;--character-accent:#f5cb7b;--character-section:#ffe8b8;--character-ink:#51351d;--character-bar:#bf7a2d" aria-label="Super Ring personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/super-ring-v3.png" alt="Super Ring"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Super Ring!</h1><p class="result-code"><strong>EAHP</strong> · Social, Adventurous, Heart-led, Spontaneous</p><p class="result-summary">Full of enthusiasm and infectious energy, you somehow turn every ordinary outing into an unexpected adventure.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>60%</strong><span>Chaotic energy</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:60%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Fear of missing out</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div><div class="result-ingredient"><strong>15%</strong><span>Questionable decisions</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:15%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who suggests going somewhere else just when everyone is about to go home.</p></section><ul class="result-taglines"><li>Professional yapper</li><li>Walking side quest</li><li>Chronic FOMO</li><li>Always down for anything</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Wait for me, Im coming!”</li><li>“What if we just try it one time?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Brings energy to any situation</li><li>Connects with people easily</li><li>Makes ordinary moments memorable</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Acts before thinking</li><li>Overcommits to plans</li><li>Easily distracted</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Turning a five-minute trip downstairs into a three-hour adventure.</p></section><section><h3>Your toxic trait</h3><p>Saying &quot;ONZ&quot; before knowing the time, location, price or who&#x27;s going.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/ice-pop-pink.png" alt=""/><span>Ice Pop</span></li><li><img src="../public/characters/bubble-balloon.png" alt=""/><span>Bubble Balloon</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/country-erasers.png" alt=""/><span>Country Eraser</span></li><li><img src="../public/characters/five-stones.png" alt=""/><span>Five Stones</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/jelly-cup-pink.png"/><link rel="preload" as="image" href="../public/characters/biscuit-piring-wafers-v3.png"/><link rel="preload" as="image" href="../public/characters/ice-pop-pink.png"/><link rel="preload" as="image" href="../public/characters/yo-yo.png"/><link rel="preload" as="image" href="../public/characters/five-stones.png"/><article class="personality-card" style="--character-paper:#fff8ef;--character-accent:#efbfcc;--character-section:#f8e1e6;--character-ink:#512f3d;--character-bar:#b66380" aria-label="Jelly Cup personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/jelly-cup-pink.png" alt="Jelly Cup"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Jelly Cup!</h1><p class="result-code"><strong>RGHP</strong> · Reserved, Grounded, Heart-led, Spontaneous</p><p class="result-summary">Gentle, laid-back and secretly sentimental, you find comfort in familiar things and peaceful moments.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Cosy vibes</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Soft feelings</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Cancelled plans</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one people feel comfortable sitting beside without having to say anything.</p></section><ul class="result-taglines"><li>Social battery on low</li><li>Emotionally attached to my bed</li><li>Comfort over chaos</li><li>Soft spot for everything</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“I’m okay with anything”</li><li>“Eh, actually can we go somewhere else?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Accepting and non-judgmental</li><li>A comforting presence</li><li>Emotionally considerate</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Avoids confrontation</li><li>Struggles to set boundaries</li><li>Takes criticism personally</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Making people feel better just by being there.</p></section><section><h3>Your toxic trait</h3><p>Secretly feeling relieved when someone cancels plans you&#x27;ve already agreed to.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/biscuit-piring-wafers-v3.png" alt=""/><span>Biscuit Piring Wafers</span></li><li><img src="../public/characters/ice-pop-pink.png" alt=""/><span>Ice Pop</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/yo-yo.png" alt=""/><span>Yo-yo</span></li><li><img src="../public/characters/five-stones.png" alt=""/><span>Five Stones</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/eyeglass-chocolate.png"/><link rel="preload" as="image" href="../public/characters/rainbow-spring.png"/><link rel="preload" as="image" href="../public/characters/ice-gem-biscuits.png"/><link rel="preload" as="image" href="../public/characters/pick-up-sticks.png"/><link rel="preload" as="image" href="../public/characters/marbles.png"/><article class="personality-card" style="--character-paper:#fff8f4;--character-accent:#ddc1df;--character-section:#eee1f0;--character-ink:#49324b;--character-bar:#976496" aria-label="Eyeglass Chocolate personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/eyeglass-chocolate.png" alt="Eyeglass Chocolate"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Eyeglass Chocolate!</h1><p class="result-code"><strong>RAHS</strong> · Reserved, Adventurous, Heart-led, Structured</p><p class="result-summary">Thoughtful and imaginative, you quietly put a lot of effort into making the people you care about feel special.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>35%</strong><span>Imagination</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>40%</strong><span>Thoughtful intentions</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Reading between the lines</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who secretly spends hours preparing a personalised birthday gift while everyone else just transfers money.</p></section><ul class="result-taglines"><li>Romanticises the little things</li><li>Personalised gift specialist</li><li>Secretly a perfectionist</li><li>Thought of you when I saw this</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“You think they meant it like that?”</li><li>“I made you something small”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Creative and thoughtful</li><li>Notices people&#x27;s individuality</li><li>Expresses care meaningfully</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Overthinks interactions</li><li>Sets high expectations</li><li>Struggles to express personal needs</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Finding the perfect gift based on one random conversation.</p></section><section><h3>Your toxic trait</h3><p>Creating an entire scenario in your head based on someone&#x27;s slightly different texting tone.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/rainbow-spring.png" alt=""/><span>Rainbow Spring</span></li><li><img src="../public/characters/ice-gem-biscuits.png" alt=""/><span>Ice Gem Biscuits</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/pick-up-sticks.png" alt=""/><span>Pick-up Sticks</span></li><li><img src="../public/characters/marbles.png" alt=""/><span>Marbles</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/five-stones.png"/><link rel="preload" as="image" href="../public/characters/country-erasers.png"/><link rel="preload" as="image" href="../public/characters/yo-yo.png"/><link rel="preload" as="image" href="../public/characters/super-ring-v3.png"/><link rel="preload" as="image" href="../public/characters/jelly-cup-pink.png"/><article class="personality-card" style="--character-paper:#fff8ed;--character-accent:#e6b69d;--character-section:#f3dfd2;--character-ink:#543529;--character-bar:#ad654e" aria-label="Five Stones personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/five-stones.png" alt="Five Stones"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Five Stones!</h1><p class="result-code"><strong>EGLS</strong> · Social, Grounded, Logical, Structured</p><p class="result-summary">Organised, decisive and dependable, you naturally take charge when everyone else is struggling to get things together.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>40%</strong><span>Responsibility</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>45%</strong><span>Organisation</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>15%</strong><span>Suppressed frustration</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:15%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who eventually makes the reservation after everyone spends three days discussing where to eat.</p></section><ul class="result-taglines"><li>Unofficial project manager</li><li>Already made a spreadsheet</li><li>Efficiency is everything</li><li>Fine, I&#x27;ll do it myself</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Let&#x27;s get this over and done with”</li><li>“Can everyone please reply in the group chat?”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Natural leadership</li><li>Efficient and organised</li><li>Makes practical decisions</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Can be controlling</li><li>Impatient with inefficiency</li><li>Struggles to delegate</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Turning a completely disorganised group of people into a functioning team.</p></section><section><h3>Your toxic trait</h3><p>Asking everyone for their opinions when you&#x27;ve already decided what the group is going to do.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/country-erasers.png" alt=""/><span>Country Eraser</span></li><li><img src="../public/characters/yo-yo.png" alt=""/><span>Yo-yo</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/super-ring-v3.png" alt=""/><span>Super Ring</span></li><li><img src="../public/characters/jelly-cup-pink.png" alt=""/><span>Jelly Cup</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/marbles.png"/><link rel="preload" as="image" href="../public/characters/handheld-water-game.png"/><link rel="preload" as="image" href="../public/characters/country-erasers.png"/><link rel="preload" as="image" href="../public/characters/ice-pop-pink.png"/><link rel="preload" as="image" href="../public/characters/eyeglass-chocolate.png"/><article class="personality-card" style="--character-paper:#f8fff8;--character-accent:#afd8c3;--character-section:#ddefe3;--character-ink:#27483d;--character-bar:#4d907b" aria-label="Marbles personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/marbles.png" alt="Marbles"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Marbles!</h1><p class="result-code"><strong>RALS</strong> · Reserved, Adventurous, Logical, Structured</p><p class="result-summary">Curious, analytical and observant, you love understanding how things work and discovering what others might overlook.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>40%</strong><span>Curiosity</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Analytical thinking</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Unnecessary research</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who randomly explains the science behind something everyone else has accepted without question.</p></section><ul class="result-taglines"><li>Professional rabbit-hole explorer</li><li>But why though?</li><li>Quietly three steps ahead</li><li>Collects knowledge for fun</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Wait, I want to see how it works”</li><li>“I looked it up and now I have more questions”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Learns independently</li><li>Recognises patterns</li><li>Thorough problem solver</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Overanalyses simple things</li><li>Hesitates without enough information</li><li>Perfectionistic tendencies</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Knowing a surprising amount about the most random topics.</p></section><section><h3>Your toxic trait</h3><p>Spending longer researching the best way to do something than actually doing it.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/handheld-water-game.png" alt=""/><span>Handheld Water Game</span></li><li><img src="../public/characters/country-erasers.png" alt=""/><span>Country Eraser</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/ice-pop-pink.png" alt=""/><span>Ice Pop</span></li><li><img src="../public/characters/eyeglass-chocolate.png" alt=""/><span>Eyeglass Chocolate</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/pick-up-sticks.png"/><link rel="preload" as="image" href="../public/characters/cup-noodles.png"/><link rel="preload" as="image" href="../public/characters/rainbow-spring.png"/><link rel="preload" as="image" href="../public/characters/eyeglass-chocolate.png"/><link rel="preload" as="image" href="../public/characters/biscuit-piring-wafers-v3.png"/><article class="personality-card" style="--character-paper:#fff9e8;--character-accent:#ead481;--character-section:#f5ecbf;--character-ink:#483d24;--character-bar:#a18432" aria-label="Pick-up Sticks personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/pick-up-sticks.png" alt="Pick-up Sticks"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Pick-up Sticks!</h1><p class="result-code"><strong>EGLP</strong> · Social, Grounded, Logical, Spontaneous</p><p class="result-summary">Quick-thinking, witty and resourceful, you&#x27;re surprisingly good at figuring things out even when nothing goes according to plan.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Quick thinking</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Improvisation</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Sarcastic commentary</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who comes up with an alternative when everything is fully booked, closed or going horribly wrong.</p></section><ul class="result-taglines"><li>Trust me, I know the way</li><li>Last-minute problem solver</li><li>Powered by common sense</li><li>Weaponised sarcasm</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Why are we making this so complicated?”</li><li>“Sounds like a problem for future me”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Resourceful</li><li>Adaptable under pressure</li><li>Quick and practical thinker</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Underestimates preparation</li><li>Can be unintentionally blunt</li><li>Relies on last-minute fixes</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Getting out of situations that probably could have been avoided in the first place.</p></section><section><h3>Your toxic trait</h3><p>Saying &quot;can settle one&quot; without having any idea how you&#x27;re going to settle it.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/cup-noodles.png" alt=""/><span>Cup Noodles</span></li><li><img src="../public/characters/rainbow-spring.png" alt=""/><span>Rainbow Spring</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/eyeglass-chocolate.png" alt=""/><span>Eyeglass Chocolate</span></li><li><img src="../public/characters/biscuit-piring-wafers-v3.png" alt=""/><span>Biscuit Piring Wafers</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/country-erasers.png"/><link rel="preload" as="image" href="../public/characters/five-stones.png"/><link rel="preload" as="image" href="../public/characters/marbles.png"/><link rel="preload" as="image" href="../public/characters/super-ring-v3.png"/><link rel="preload" as="image" href="../public/characters/ice-pop-pink.png"/><article class="personality-card" style="--character-paper:#fffaf0;--character-accent:#cfd6ab;--character-section:#e7ead5;--character-ink:#3b4328;--character-bar:#7f8a52" aria-label="Country Eraser personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/country-erasers.png" alt="Country Eraser"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Country Eraser!</h1><p class="result-code"><strong>RGLS</strong> · Reserved, Grounded, Logical, Structured</p><p class="result-summary">Practical, meticulous and reliable, you prefer being prepared rather than leaving important things to chance.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>55%</strong><span>Preparation</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:55%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Practicality</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div><div class="result-ingredient"><strong>15%</strong><span>Internal judgement</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:15%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who checks the opening hours, transport route and weather while everyone else just shows up.</p></section><ul class="result-taglines"><li>Already checked that</li><li>Backup plan for the backup plan</li><li>If it works, don&#x27;t change it</li><li>Quietly judging your punctuality</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“I got bring spare one”</li><li>“We should leave now if we want to get there on time”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Consistent and dependable</li><li>Excellent attention to detail</li><li>Anticipates potential problems</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Dislikes unexpected changes</li><li>Can be overly critical</li><li>Struggles to trust others&#x27; work</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Remembering exactly where important things are kept.</p></section><section><h3>Your toxic trait</h3><p>Keeping quiet when something goes wrong just so you can say &quot;I told you so&quot; afterwards.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/five-stones.png" alt=""/><span>Five Stones</span></li><li><img src="../public/characters/marbles.png" alt=""/><span>Marbles</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/super-ring-v3.png" alt=""/><span>Super Ring</span></li><li><img src="../public/characters/ice-pop-pink.png" alt=""/><span>Ice Pop</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/yo-yo.png"/><link rel="preload" as="image" href="../public/characters/five-stones.png"/><link rel="preload" as="image" href="../public/characters/bubble-balloon.png"/><link rel="preload" as="image" href="../public/characters/jelly-cup-pink.png"/><link rel="preload" as="image" href="../public/characters/biscuit-piring-wafers-v3.png"/><article class="personality-card" style="--character-paper:#f9fbff;--character-accent:#b6cbe4;--character-section:#dce6f2;--character-ink:#2a3f57;--character-bar:#587ea9" aria-label="Yo-yo personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/yo-yo.png" alt="Yo-yo"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Yo-yo!</h1><p class="result-code"><strong>EALS</strong> · Social, Adventurous, Logical, Structured</p><p class="result-summary">Ambitious, confident and determined, you enjoy challenging yourself and getting better at whatever catches your interest.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Determination</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Ambition</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div><div class="result-ingredient"><strong>20%</strong><span>Inability to accept defeat</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:20%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who says “just for fun” and somehow ends up keeping score.</p></section><ul class="result-taglines"><li>Everything is a competition</li><li>Casually goes all out</li><li>Just five more minutes</li><li>Watch me win</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“How hard can it be?”</li><li>“Wait that one doesn&#x27;t count, let me do again”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Persistent and motivated</li><li>Takes initiative confidently</li><li>Eager to improve</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Takes losing personally</li><li>Sets unrealistic standards</li><li>Struggles to switch off</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Becoming surprisingly good at a new skill in a very short amount of time.</p></section><section><h3>Your toxic trait</h3><p>Insisting on another round until you finally win, then suddenly deciding it&#x27;s time to go home.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/five-stones.png" alt=""/><span>Five Stones</span></li><li><img src="../public/characters/bubble-balloon.png" alt=""/><span>Bubble Balloon</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/jelly-cup-pink.png" alt=""/><span>Jelly Cup</span></li><li><img src="../public/characters/biscuit-piring-wafers-v3.png" alt=""/><span>Biscuit Piring Wafers</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/bubble-balloon.png"/><link rel="preload" as="image" href="../public/characters/super-ring-v3.png"/><link rel="preload" as="image" href="../public/characters/yo-yo.png"/><link rel="preload" as="image" href="../public/characters/pola-snack.png"/><link rel="preload" as="image" href="../public/characters/rainbow-spring.png"/><article class="personality-card" style="--character-paper:#fff9ff;--character-accent:#dfc4ee;--character-section:#eee3f7;--character-ink:#483050;--character-bar:#966bab" aria-label="Bubble Balloon personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/bubble-balloon.png" alt="Bubble Balloon"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Bubble Balloon!</h1><p class="result-code"><strong>EALP</strong> · Social, Adventurous, Logical, Spontaneous</p><p class="result-summary">Inventive, unpredictable and full of ideas, you love questioning the obvious and exploring unconventional possibilities with others.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>50%</strong><span>Unconventional ideas</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:50%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Quick thinking</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div><div class="result-ingredient"><strong>25%</strong><span>Unfinished plans</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:25%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who suggests a ridiculous idea and somehow convinces everyone that it might actually work.</p></section><ul class="result-taglines"><li>Okay, hear me out...</li><li>CEO of loopholes</li><li>Brainstorming at 3am</li><li>Somehow manages to convince everyone into your questionable ideas</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Hear me out, what if we.....”</li><li>“Ive already started, but whether I can finish it is another story”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Creative and inventive</li><li>Persuasive communicator</li><li>Excellent at improvising</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Easily bored</li><li>Questions rules unnecessarily</li><li>Rarely follows through on every idea</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Winning arguments about things you weren&#x27;t even interested in five minutes ago.</p></section><section><h3>Your toxic trait</h3><p>Convincing everyone to start a new project and losing interest once they actually agree.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/super-ring-v3.png" alt=""/><span>Super Ring</span></li><li><img src="../public/characters/yo-yo.png" alt=""/><span>Yo-yo</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/pola-snack.png" alt=""/><span>Pola Snack</span></li><li><img src="../public/characters/rainbow-spring.png" alt=""/><span>Rainbow Spring</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/handheld-water-game.png"/><link rel="preload" as="image" href="../public/characters/marbles.png"/><link rel="preload" as="image" href="../public/characters/cup-noodles.png"/><link rel="preload" as="image" href="../public/characters/ice-gem-biscuits.png"/><link rel="preload" as="image" href="../public/characters/rainbow-spring.png"/><article class="personality-card" style="--character-paper:#f8fdfc;--character-accent:#b4dde2;--character-section:#dceef0;--character-ink:#27444e;--character-bar:#508b9b" aria-label="Handheld Water Game personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/handheld-water-game.png" alt="Handheld Water Game"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Handheld Water Game!</h1><p class="result-code"><strong>RALP</strong> · Reserved, Adventurous, Logical, Spontaneous</p><p class="result-summary">An independent and unconventional thinker whose mind is constantly exploring new ideas, random interests and endless possibilities.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>40%</strong><span>Abstract thoughts</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:40%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Experimentation</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div><div class="result-ingredient"><strong>30%</strong><span>Unfinished projects</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:30%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one who&#x27;s been quiet for the past twenty minutes before suddenly asking the most random philosophical question.</p></section><ul class="result-taglines"><li>Thirty tabs, one brain</li><li>Hyperfixation of the week</li><li>It made sense in my head</li><li>Instructions are optional</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Okay, random question....”</li><li>“I went down a rabbit hole last night”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Original thinker</li><li>Creative problem solver</li><li>Intellectually curious</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Procrastinates on repetitive tasks</li><li>Easily loses interest</li><li>Struggles to explain their thoughts</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Connecting two completely unrelated ideas and making something interesting out of them.</p></section><section><h3>Your toxic trait</h3><p>Buying everything needed for a new hobby, obsessing over it for a week and never touching it again.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/marbles.png" alt=""/><span>Marbles</span></li><li><img src="../public/characters/cup-noodles.png" alt=""/><span>Cup Noodles</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/ice-gem-biscuits.png" alt=""/><span>Ice Gem Biscuits</span></li><li><img src="../public/characters/rainbow-spring.png" alt=""/><span>Rainbow Spring</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div><div class="card-cell"><link rel="preload" as="image" href="../public/characters/rainbow-spring.png"/><link rel="preload" as="image" href="../public/characters/eyeglass-chocolate.png"/><link rel="preload" as="image" href="../public/characters/pick-up-sticks.png"/><link rel="preload" as="image" href="../public/characters/bubble-balloon.png"/><link rel="preload" as="image" href="../public/characters/handheld-water-game.png"/><article class="personality-card" style="--character-paper:#fff9ed;--character-accent:#dac8ec;--character-section:#eee4f7;--character-ink:#473653;--character-bar:#9274ad" aria-label="Rainbow Spring personality card"><header class="result-hero"><div class="result-portrait"><img src="../public/characters/rainbow-spring.png" alt="Rainbow Spring"/></div><div class="result-identity"><p class="result-intro">You got</p><h1>Rainbow Spring!</h1><p class="result-code"><strong>RAHP</strong> · Reserved, Adventurous, Heart-led, Spontaneous</p><p class="result-summary">Imaginative, open-minded and a little sentimental, you have your own colourful inner world and find joy in the most unexpected things.</p></div></header><section class="result-ingredients"><h2>What’s inside</h2><div class="result-ingredient"><strong>45%</strong><span>Daydreams</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:45%"></div></div></div><div class="result-ingredient"><strong>20%</strong><span>Oddly specific interests</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:20%"></div></div></div><div class="result-ingredient"><strong>35%</strong><span>Emotional attachment</span><div class="result-ingredient-track" aria-hidden="true"><div style="width:35%"></div></div></div></section><section class="result-friend-role"><h2>You in a friend group</h2><p>The one taking pictures of the sky, pointing out cute things and giving unexpectedly deep answers to simple questions.</p></section><ul class="result-taglines"><li>Mentally somewhere else</li><li>Romanticising everyday life</li><li>Headphones on, world off</li><li>Emotionally attached to fictional characters</li></ul><section class="result-detail"><h2>Things you’d say</h2><ul><li>“Imagine if we dropped everything and went travelling”</li><li>“Let&#x27;s take a picture!”</li></ul></section><div class="result-pair result-detail"><section class="result-group"><h3>Strengths</h3><ul class="result-traits"><li>Imaginative and creative</li><li>Open-minded</li><li>Appreciates individuality</li></ul></section><section class="result-group"><h3>Weaknesses</h3><ul class="result-traits"><li>Gets lost in their thoughts</li><li>Struggles with routines</li><li>Sometimes idealises reality</li></ul></section></div><div class="result-pair result-detail"><section><h3>Hidden talent</h3><p>Turning ordinary moments into something worth remembering.</p></section><section><h3>Your toxic trait</h3><p>Spending more time imagining your ideal life than actually working towards it.</p></section></div><div class="result-pair result-detail result-compatibility"><section class="result-group"><h3>Best recess buddies</h3><ul class="result-friends"><li><img src="../public/characters/eyeglass-chocolate.png" alt=""/><span>Eyeglass Chocolate</span></li><li><img src="../public/characters/pick-up-sticks.png" alt=""/><span>Pick-up Sticks</span></li></ul></section><section class="result-group"><h3>You might unfriend</h3><ul class="result-friends"><li><img src="../public/characters/bubble-balloon.png" alt=""/><span>Bubble Balloon</span></li><li><img src="../public/characters/handheld-water-game.png" alt=""/><span>Handheld Water Game</span></li></ul></section></div><footer class="result-footer"><a href="https://before-remedial.vercel.app/">before-remedial.vercel.app</a></footer></article></div></main>

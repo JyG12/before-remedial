@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { mamaShopAdventure } from "./data/mamaShopAdventure.js";
 import { mamaShopDraft } from "./data/SCRAPEDmamaShopDraft.js";
@@ -8,10 +8,13 @@ import LandingPage from "./pages/LandingPage.jsx";
 import QuizPage from "./pages/QuizPage.jsx";
 import RevealPage from "./pages/RevealPage.jsx";
 import CharactersPage from "./pages/CharactersPage.jsx";
-import { calculateResult } from "./utils/calculateResult.js";
+import { calculateResult, followAnswers } from "./utils/calculateResult.js";
 import "./styles/global.css";
 
 const adventure = new Map(mamaShopAdventure.map(question => [question.id, question]));
+const questionIdsInCharacterWorlds = new Set(mamaShopAdventure
+  .filter(({ chapter, id }) => chapter >= 5 && chapter <= 7 && id !== "counter-return")
+  .map(({ id }) => id));
 const remedial = new Map(mamaShopDraft.map(question => [question.id, question]));
 
 function newSession() {
@@ -36,18 +39,6 @@ function loadSession(storageKey) {
   return newSession();
 }
 
-function followAnswers(answerIds, questionsById) {
-  let currentId = "q1";
-  const answers = [];
-  for (const id of answerIds) {
-    const option = questionsById.get(currentId)?.options.find(answer => answer.id === id);
-    if (!option) break;
-    answers.push(option);
-    currentId = option.nextQuestion;
-  }
-  return { currentId, answers };
-}
-
 function StoryRoutes({ previousEdition = false }) {
   const questionsById = previousEdition ? remedial : adventure;
   const base = previousEdition ? "/remedial" : "";
@@ -57,6 +48,23 @@ function StoryRoutes({ previousEdition = false }) {
   const location = useLocation();
   const { currentId, answers } = followAnswers(session.answerIds, questionsById);
   const previousAnswer = answers.at(-1)?.id;
+  const completionPayload = !previousEdition && currentId === "reveal" && session.completionId
+    ? JSON.stringify({
+      completionId: session.completionId,
+      answerIds: session.answerIds,
+      tieBreakers: session.tieBreakers,
+    })
+    : null;
+
+  useEffect(() => {
+    if (!completionPayload) return;
+    fetch("/api/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: completionPayload,
+      keepalive: true,
+    }).catch(() => {});
+  }, [completionPayload]);
 
   function save(nextSession) {
     setSession(nextSession);
@@ -68,7 +76,11 @@ function StoryRoutes({ previousEdition = false }) {
   }
 
   function choose(option) {
-    save({ ...session, answerIds: [...answers.map(answer => answer.id), option.id] });
+    const nextSession = { ...session, answerIds: [...answers.map(answer => answer.id), option.id] };
+    if (!previousEdition && option.nextQuestion === "reveal") {
+      nextSession.completionId = crypto.randomUUID();
+    }
+    save(nextSession);
     if (option.nextQuestion === "reveal") navigate(`${base}/reveal`);
     window.scrollTo(0, 0);
   }
@@ -106,6 +118,7 @@ function StoryRoutes({ previousEdition = false }) {
             key={currentId}
             question={questionsById.get(currentId)}
             previousAnswer={previousAnswer}
+            highlightCharacters={!previousEdition && questionIdsInCharacterWorlds.has(currentId)}
             onChoose={choose}
             onRestart={restart}
           />

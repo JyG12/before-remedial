@@ -142,7 +142,7 @@ export const mamaShopAdventure = [
     title: "Five Stones",
     illustration: {
       src: "/scenes/five-stones-tray.png",
-      alt: "Your friend lifts a duck-print cloth beanbag from Auntie’s five-stones tray.",
+      alt: "Your friend lifts a duck-print cloth beanbag from Auntie’s five stones tray.",
       width: 1536,
       height: 1024,
     },
@@ -152,7 +152,7 @@ export const mamaShopAdventure = [
       "3AC": "Auntie puts down the biscuits and reaches under the counter.",
       "3AD": "You go over to see what your friend is excited about."
     },
-    story: "Auntie sets out a five-stones set made from fabric scraps, and your friend picks up the one with half a duck on it.",
+    story: "Auntie sets out a five stones set made from fabric scraps, and your friend picks up the one with half a duck on it.",
     question: "What’s your first instinct?",
     options: [
       {
@@ -164,7 +164,7 @@ export const mamaShopAdventure = [
       },
       {
         id: "4AB",
-        text: "Look for a set like the one I used to play with at recess.",
+        text: "Look for a set like the one I used to play with during recess.",
         core: {},
         secondary: { SEN: 1 },
         nextQuestion: "from-shop"
@@ -603,19 +603,19 @@ export const mamaShopAdventure = [
       width: 1536,
       height: 1024,
     },
-    story: "In Snack World, a country eraser sits alone outside a biscuit shop, looking out of place.",
-    question: "The country eraser asks, “Have you seen a rainbow spring anywhere?”",
+    story: "In Snack World, a Country Eraser sits alone outside a biscuit shop, looking out of place.",
+    question: "Country Eraser asks, “Have you seen Rainbow Spring anywhere?”",
     options: [
       {
         id: "8AA",
-        text: "No, but I can help you look.",
+        text: "No, but I can help you look for Rainbow Spring.",
         core: { H: 1 },
         secondary: { THO: 1 },
         nextQuestion: "q9a"
       },
       {
         id: "8AB",
-        text: "What's a country eraser doing here?",
+        text: "Wait..what is a Country Eraser doing here in the Snack World?",
         core: {},
         secondary: {},
         nextQuestion: "q9a"
@@ -648,7 +648,7 @@ export const mamaShopAdventure = [
       width: 1536,
       height: 1024,
     },
-    story: "In Toy World, you spot a little Ice Gem Biscuit sitting on a pile of country erasers.",
+    story: "In Toy World, you spot Ice Gem Biscuit sitting on a pile of country erasers.",
     question: "“Excuse me, do you know the way back to Snack World?”",
     options: [
       {
@@ -694,7 +694,7 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "4AA": "The duck lands on your hand for a second before dropping, and your friend laughs at the skill issue.",
+      "4AA": "The duck lands on your hand for a second before dropping, and your friend laughs and says, “Skill issue!”",
       "4AB": "You spot a blue set with crooked stitches, just like the one you used at recess.",
       "4AC": "You line the duck on one stone up with a bit of pond on another.",
       "4AD": "Auntie says the duck came from the corner of an old pillowcase."
@@ -750,7 +750,7 @@ export const mamaShopAdventure = [
       "shop-queue-friend": "Your friend whispers loudly enough for the kid to hear, and he steps back.",
       "shop-queue-wait": "You let the kid pay first, and he leaves sipping his Milo."
     },
-    story: "Auntie tells you about a shop a few blocks down with a drawer full of old toys, so you and your friend go take a look.",
+    story: "Auntie tells you about a shop a few blocks down with a drawer full of old toys, so you and your friend decide to go take a look.",
     options: [
       {
         id: "from-shop-continue",
@@ -890,24 +890,24 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "8AA": "The eraser gets up, relieved to have company.",
-      "8AB": "The eraser glances away, like it's a long story.",
-      "8AC": "The eraser shakes its head, hoping you knew the way.",
-      "8AD": "The eraser blinks at you, just as surprised you can talk."
+      "8AA": "Country Eraser gets up, relieved to have company.",
+      "8AB": "Country Eraser glances away, like it's a long story.",
+      "8AC": "Country Eraser shakes its head, hoping you knew the way.",
+      "8AD": "Country Eraser blinks at you, just as surprised that you can talk."
     },
-    story: "The passage back to Toy World has vanished, so the eraser points out a familiar lane and an unused delivery chute.",
+    story: "The passage back to Toy World has vanished, so he points out a familiar lane and an unused delivery chute.",
     question: "Where do you look for the missing passage?",
     options: [
       {
         id: "9AA",
-        text: "Take the lane the eraser already knows. It can show us where it has looked so far.",
+        text: "Go through that familiar lane that it has already explored.",
         core: { G: 1 },
         secondary: {},
         nextQuestion: "biscuit-yard"
       },
       {
         id: "9AB",
-        text: "Try the little delivery chute. I want to see where it goes.",
+        text: "Ask Country Eraser to wait while I check the delivery chute.",
         core: { A: 1 },
         secondary: {},
         nextQuestion: "marble-track"
@@ -927,17 +927,17 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "8BA": "The biscuit shifts over to make room for you.",
-      "8BB": "The biscuit hops down to join you.",
-      "8BC": "The biscuit points towards the marble track behind the buildings.",
-      "8BD": "The biscuit blushes and brushes a crumb off its knee."
+      "8BA": "Ice Gem Biscuit shifts over to make room for you.",
+      "8BB": "Ice Gem Biscuit hops down to join you.",
+      "8BC": "Ice Gem Biscuit points towards the marble track behind the buildings.",
+      "8BD": "Ice Gem Biscuit blushes and brushes a crumb off its knee."
     },
-    story: "The biscuit can't find the passage back to Snack World, but it knows the path by the marble track, and you spot crumbs leading into a delivery chute.",
+    story: "The passage back to Snack World is missing, but Ice Gem Biscuit knows the path by the marble track, and you spot crumbs leading into a delivery chute.",
     question: "Where do you look for the missing passage?",
     options: [
       {
         id: "9BA",
-        text: "Follow the path the biscuit knows. Someone by the track might have seen the passage open.",
+        text: "Follow Ice Gem Biscuit to the track and ask if anyone saw the passage open.",
         core: { G: 1 },
         secondary: {},
         nextQuestion: "marble-track"
@@ -964,22 +964,22 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "9AA": "You follow fresh scrape marks along the eraser's lane to a jelly pond.",
+      "9AA": "You follow Country Eraser and the fresh scrape marks to a jelly pond.",
       "9BB": "You slide down the chute and land beside a jelly pond in Snack World."
     },
-    story: "A marble is stuck in the jelly pond, and the wafer Jelly Cup left by the edge could make a ramp.",
-    question: "How do you get the marble out?",
+    story: "Marble is stuck in the jelly pond, and the wafer Jelly Cup left by the edge could make a ramp.",
+    question: "How do you get Marble out?",
     options: [
       {
         id: "10AA",
-        text: "Use the wafer as a ramp. If we hold it steadily, the marble can roll out itself.",
+        text: "Hold the wafer steady as a ramp so Marble can roll out.",
         core: { L: 1 },
         secondary: { CRE: 1 },
         nextQuestion: "service-cupboard"
       },
       {
         id: "10AB",
-        text: "Ask where the marble feels safe, then move the wafer so it can roll out at its own pace.",
+        text: "Ask where Marble feels safe, then move the wafer so it can roll out at its own pace.",
         core: { H: 1 },
         secondary: { THO: 1 },
         nextQuestion: "service-cupboard"
@@ -999,11 +999,11 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "9AB": "You slide out of the chute beside a marble track in Toy World.",
-      "9BA": "The biscuit leads you to the crossing where marbles shoot past every few seconds."
+      "9AB": "Country Eraser waits by the chute while you slide into Toy World and meet Ice Gem Biscuit at the marble track.",
+      "9BA": "Ice Gem Biscuit leads you to the crossing where marbles shoot past every few seconds."
     },
-    story: "Marbles keep racing past, and the Ice Gem Biscuit is nervous about crossing the track.",
-    question: "How do you help the biscuit cross?",
+    story: "Marbles keep racing past, and Ice Gem Biscuit is nervous about crossing.",
+    question: "How do you help Ice Gem Biscuit cross?",
     options: [
       {
         id: "10BA",
@@ -1034,38 +1034,38 @@ export const mamaShopAdventure = [
       height: 1024,
     },
     storyVariants: {
-      "10AA": "The marble rolls up the wafer and points out a cupboard that used to be a door.",
-      "10AB": "The marble rolls out from the shallow side when it's ready and shows you the cupboard.",
-      "10BA": "You find a gap in the race, and Super Ring shows you the cupboard once the biscuit is across.",
-      "10BB": "You cross when the biscuit is ready, and Super Ring waves you over to the cupboard."
+      "10AA": "Marble rolls up the wafer and points out a cupboard that used to be a door.",
+      "10AB": "Marble rolls out from the shallow side when it's ready and shows you the cupboard.",
+      "10BA": "You find a gap in the race, and once you're across, Ice Gem Biscuit points out a cupboard in the wall.",
+      "10BB": "You cross together when Ice Gem Biscuit is ready, and it points out a cupboard in the wall."
     },
-    story: "Trying to bring their friends together, Jelly Cup and Rainbow Spring pulled the drawers past the blue marks and trapped everyone on the wrong side.",
+    story: "Jelly Cup and Rainbow Spring pulled the drawers open to let their friends meet, but the drawers slammed shut and left everyone stuck on the wrong side.",
     question: "What do you say?",
     options: [
       {
         id: "11A",
-        text: "Okay, no more hiding. Show me the drawers. We’re getting that door open.",
+        text: "Show me the drawers. Let’s get that door open.",
         core: {},
         secondary: { BOL: 1 },
         nextQuestion: "repair-plan"
       },
       {
         id: "11B",
-        text: "It’s sweet that you wanted your friends to meet. We can fix this together!",
+        text: "You just wanted everyone to meet. It’s okay, we’ll fix it together.",
         core: { H: 1 },
         secondary: { THO: 1 },
         nextQuestion: "repair-plan"
       },
       {
         id: "11C",
-        text: "Okay, let's figure out what moved when you pulled the drawers.",
+        text: "Which drawer moved first? That might tell us what made them slam shut.",
         core: { L: 1 },
         secondary: {},
         nextQuestion: "repair-plan"
       },
       {
         id: "11D",
-        text: "All this happened because you two wanted to hang out?!",
+        text: "All this happened just because you two wanted to hang out?!",
         core: {},
         secondary: { PLA: 1 },
         nextQuestion: "repair-plan"
@@ -1077,26 +1077,26 @@ export const mamaShopAdventure = [
     id: "repair-plan",
     chapter: 6,
     type: "question",
-    title: "The blue marks",
+    title: "Prop the drawers open",
     illustration: {
       src: "/scenes/the-blue-marks-v3.png",
-      alt: "Your friend points at two loose wooden stops in front of the drawers as Jelly Cup and Rainbow Spring wait.",
+      alt: "Your friend points at two wooden blocks in front of the drawers as Jelly Cup and Rainbow Spring wait.",
       width: 1536,
       height: 1024,
     },
-    story: "Your friend spots two wooden stops that can hold the drawers open right at their blue marks. Jelly Cup and Rainbow Spring can pull the handles if you set the stops.",
+    story: "When both drawers are open, the space between them becomes a doorway. Your friend suggests using two wooden blocks to keep the drawers from sliding shut.",
     question: "How do you set up the repair?",
     options: [
       {
         id: "12A",
-        text: "Put both stops in position and agree on a count before anyone pulls.",
+        text: "Get both blocks ready and count to three before opening the drawers together.",
         core: { S: 1 },
         secondary: {},
         nextQuestion: "test-passage"
       },
       {
         id: "12B",
-        text: "Start with one drawer and call out where to move the stops as the gap opens.",
+        text: "Open one drawer first and slide the blocks into place as you go.",
         core: { P: 1 },
         secondary: {},
         nextQuestion: "test-passage"
@@ -1111,16 +1111,16 @@ export const mamaShopAdventure = [
     title: "The first crossing",
     illustration: {
       src: "/scenes/the-first-crossing-v2.png",
-      alt: "Two wooden stops hold the drawers open, revealing a passage with marbles and biscuit rooftops beyond.",
+      alt: "Two wooden blocks hold the drawers open, revealing a passage with marbles and biscuit rooftops beyond.",
       width: 1536,
       height: 1024,
     },
     storyVariants: {
-      "12A": "On the count of three, both drawers slide open and stop at the blue marks.",
-      "12B": "You and your friend nudge the stops into place as the drawers move, catching them at the blue marks."
+      "12A": "On three, Jelly Cup and Rainbow Spring pull both drawers open while you and your friend wedge in the blocks.",
+      "12B": "You and your friend wedge a block under each drawer as Jelly Cup and Rainbow Spring pull them open one at a time."
     },
-    story: "The gap is wide enough to see both worlds, but you still need to check that it holds when someone crosses.",
-    question: "Which test do you try?",
+    story: "The blocks keep the doorway open for now.",
+    question: "How do you test that it's safe to cross?",
     options: [
       {
         id: "13A",
@@ -1208,11 +1208,11 @@ export const mamaShopAdventure = [
     title: "Full size again",
     illustration: {
       src: "/scenes/full-size-again-black-shoes.png",
-      alt: "Back at full size, your friend looks at the clock while Uncle glances up from his coins.",
+      alt: "Back to full size, your friend looks at the clock while Uncle glances up from his coins.",
       width: 1536,
       height: 1024,
     },
-    story: "The bell rings and you're back at full size by the counter. Remedial starts in ten minutes, so you grab your bags and dash out.",
+    story: "The bell rings and you're back to full size by the counter. Remedial starts in ten minutes, so you grab your bags and dash out.",
     options: [
       {
         id: "return-continue",
@@ -1235,7 +1235,7 @@ export const mamaShopAdventure = [
       width: 1536,
       height: 1024,
     },
-    story: "You make it back just before three, and a classmate asks where you and your friend went.",
+    story: "You make it back just before 3pm, and a classmate asks where you and your friend went.",
     question: "What do you do?",
     options: [
       {
