@@ -1,6 +1,6 @@
 # Before Remedial
 
-A story-driven personality quiz set in the world of Singapore’s Mama Shop snacks and toys.
+Hi! I love taking personality quizzes and comparing results with my friends, so I decided to make one of my own for fun. **Before Remedial** is a story-driven quiz inspired by the snacks and toys I associate with Singapore’s mama shops.
 
 [Play Before Remedial](https://before-remedial.vercel.app/) · [Browse the characters](https://before-remedial.vercel.app/characters)
 
