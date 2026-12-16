@@ -1,16 +1,57 @@
-# React + Vite
+# Before Remedial
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A story-driven personality quiz set in the world of Singapore’s Mama Shop snacks and toys.
 
-Currently, two official plugins are available:
+[Play Before Remedial](https://before-remedial.vercel.app/) · [Browse the characters](https://before-remedial.vercel.app/characters)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Two hours before remedial
 
-## React Compiler
+It’s Friday, the school bell has rung, and your friend wants to go somewhere before class. A quick trip turns into an adventure through Snack World and Toy World. The choices you make along the way match you with one of 16 characters.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How your result is decided
 
-## Expanding the ESLint configuration
+1. Choose what you’d do as the story unfolds. Your choices determine which scenes you see.
+2. The quiz scores your choices across four dimensions.
+   - **Social energy** — Social (E) or Reserved (R)
+   - **Curiosity** — Adventurous (A) or Grounded (G)
+   - **Decision-making** — Logical (L) or Heart-led (H)
+   - **Lifestyle** — Structured (S) or Spontaneous (P)
+3. Your four-letter code matches a character. The result card shows your traits and recess buddies and can be downloaded as a PNG or shared by link.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Meet the characters
+
+| Code | Character | Personality |
+| --- | --- | --- |
+| EGHS | Pola Snack | The dependable friend who checks that everyone’s looked after. |
+| RGHS | Biscuit Piring Wafers | Quietly affectionate and always remembers the little things. |
+| EAHS | Ice Gem Biscuits | Brings people together and makes an occasion feel special. |
+| EGHP | Ice Pop | Easygoing and happy anywhere there’s good company. |
+| RGLP | Cup Noodles | Independent, practical, and happy doing things at their own pace. |
+| EAHP | Super Ring | Turns a quick outing into an unexpected adventure. |
+| RGHP | Jelly Cup | Gentle, laid-back, and a little sentimental about familiar things. |
+| RAHS | Eyeglass Chocolate | Imaginative and quietly thoughtful about making others feel special. |
+| EGLS | Five Stones | Gets the group organised when everyone’s still deciding. |
+| RALS | Marbles | Curious and observant, with a knack for figuring out how things work. |
+| EGLP | Pick-up Sticks | Quick on their feet when plans fall apart. |
+| RGLS | Country Eraser | Practical, thorough, and usually prepared for what comes next. |
+| EALS | Yo-yo | Competitive and determined to get better at whatever catches their interest. |
+| EALP | Bubble Balloon | Full of ideas and willing to try the unusual one. |
+| RALP | Handheld Water Game | An independent thinker who loves exploring random interests. |
+| RAHP | Rainbow Spring | An imaginative daydreamer who finds joy in unexpected places. |
+
+## Development
+
+Use Node.js 22.12+ on the 22.x release line, or a newer supported LTS release.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173/). Run `npm run build` to create a production build in `dist/`.
+
+The frontend uses React, React Router, and Vite. The story and answer scores are in [mamaShopAdventure.js](src/data/mamaShopAdventure.js), and the character profiles are in [personalities.js](src/data/personalities.js). The quiz saves progress in the browser so players can continue later.
+
+On Vercel, the [completion endpoint](api/completions.js) validates the ordered answer path, calculates the result on the server, and records one row per completed playthrough in Neon Postgres. Each row contains the answer IDs, result code, completion time, and an ID that prevents repeat submissions from counting twice.
+
+To enable saving in another deployment, create the table using [quiz-completions.sql](db/quiz-completions.sql) and set `DATABASE_URL` as a server-side Vercel environment variable.
