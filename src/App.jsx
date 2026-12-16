@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 import { mamaShopAdventure } from "./data/mamaShopAdventure.js";
-import { mamaShopDraft } from "./data/SCRAPEDmamaShopDraft.js";
 import { dimensions, storedResultCode } from "./data/scoringConfig.js";
 import { personalities } from "./data/personalities.js";
 import LandingPage from "./pages/LandingPage.jsx";
@@ -15,7 +14,6 @@ const adventure = new Map(mamaShopAdventure.map(question => [question.id, questi
 const questionIdsInCharacterWorlds = new Set(mamaShopAdventure
   .filter(({ chapter, id }) => chapter >= 5 && chapter <= 7 && id !== "counter-return")
   .map(({ id }) => id));
-const remedial = new Map(mamaShopDraft.map(question => [question.id, question]));
 
 function newSession() {
   return {
@@ -39,16 +37,14 @@ function loadSession(storageKey) {
   return newSession();
 }
 
-function StoryRoutes({ previousEdition = false }) {
-  const questionsById = previousEdition ? remedial : adventure;
-  const base = previousEdition ? "/remedial" : "";
-  const storageKey = previousEdition ? "got-2-dollars-remedial-progress" : "got-2-dollars-adventure-progress";
+function StoryRoutes() {
+  const storageKey = "got-2-dollars-adventure-progress";
   const [session, setSession] = useState(() => loadSession(storageKey));
   const navigate = useNavigate();
   const location = useLocation();
-  const { currentId, answers } = followAnswers(session.answerIds, questionsById);
+  const { currentId, answers } = followAnswers(session.answerIds, adventure);
   const previousAnswer = answers.at(-1)?.id;
-  const completionPayload = !previousEdition && currentId === "reveal" && session.completionId
+  const completionPayload = currentId === "reveal" && session.completionId
     ? JSON.stringify({
       completionId: session.completionId,
       answerIds: session.answerIds,
@@ -77,31 +73,23 @@ function StoryRoutes({ previousEdition = false }) {
 
   function choose(option) {
     const nextSession = { ...session, answerIds: [...answers.map(answer => answer.id), option.id] };
-    if (!previousEdition && option.nextQuestion === "reveal") {
+    if (option.nextQuestion === "reveal") {
       nextSession.completionId = crypto.randomUUID();
     }
     save(nextSession);
-    if (option.nextQuestion === "reveal") navigate(`${base}/reveal`);
+    if (option.nextQuestion === "reveal") navigate("/reveal");
     window.scrollTo(0, 0);
   }
 
   function restart() {
     save(newSession());
-    navigate(`${base}/quiz`, { state: { coverSeen: true } });
+    navigate("/quiz", { state: { coverSeen: true } });
     window.scrollTo(0, 0);
   }
 
   return (
     <Routes>
       <Route index element={
-        previousEdition ? <main className="story-panel">
-          <h1>Got $2?</h1>
-          <p>Got time before remedial? Want go Mama Shop?</p>
-          <button type="button" onClick={() => navigate(`${base}/${currentId === "reveal" ? "reveal" : "quiz"}`)}>
-            {answers.length ? "Continue" : "Start"}
-          </button>
-          <p><Link to="/">Back to the new adventure</Link></p>
-        </main> : (
           <LandingPage
             hasProgress={answers.length > 0}
             onStart={() => {
@@ -109,31 +97,30 @@ function StoryRoutes({ previousEdition = false }) {
               window.scrollTo(0, 0);
             }}
           />
-        )
       } />
       <Route path="quiz" element={
-        !previousEdition && !location.state?.coverSeen ? <Navigate to="/" replace /> :
-        currentId === "reveal" ? <Navigate to={`${base}/reveal`} replace /> : (
+        !location.state?.coverSeen ? <Navigate to="/" replace /> :
+        currentId === "reveal" ? <Navigate to="/reveal" replace /> : (
           <QuizPage
             key={currentId}
-            question={questionsById.get(currentId)}
+            question={adventure.get(currentId)}
             previousAnswer={previousAnswer}
-            highlightCharacters={!previousEdition && questionIdsInCharacterWorlds.has(currentId)}
+            highlightCharacters={questionIdsInCharacterWorlds.has(currentId)}
             onChoose={choose}
             onRestart={restart}
           />
         )
       } />
       <Route path="reveal" element={
-        currentId !== "reveal" ? <Navigate to={previousEdition ? `${base}/quiz` : "/"} replace /> : (
+        currentId !== "reveal" ? <Navigate to="/" replace /> : (
           <RevealPage
             personality={personalities[calculateResult(answers, session.tieBreakers).code]}
             onRestart={restart}
           />
         )
       } />
-      {!previousEdition && <Route path="result/:code" element={<SharedResultRoute />} />}
-      <Route path="*" element={<Navigate to={base || "/"} replace />} />
+      <Route path="result/:code" element={<SharedResultRoute />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
@@ -154,8 +141,7 @@ export default function App() {
       <Routes>
         <Route path="/classroom-preview" element={<Navigate to="/quiz" state={{ coverSeen: true }} replace />} />
         <Route path="/characters" element={<CharactersPage />} />
-        <Route path="/remedial/*" element={<StoryRoutes key="remedial" previousEdition />} />
-        <Route path="/*" element={<StoryRoutes key="adventure" />} />
+        <Route path="/*" element={<StoryRoutes />} />
       </Routes>
     </BrowserRouter>
   );
